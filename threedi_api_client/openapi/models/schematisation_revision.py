@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -52,7 +52,10 @@ class SchematisationRevision(object):
         'commit_message': 'str',
         'is_valid': 'bool',
         'has_threedimodel': 'bool',
-        'tags': 'list[str]'
+        'tags': 'list[str]',
+        'cloned_from': 'str',
+        'cloned_from_revision_id': 'int',
+        'cloned_from_schematisation_id': 'int'
     }
 
     required_fields = [
@@ -75,10 +78,13 @@ class SchematisationRevision(object):
         'commit_message': 'commit_message',
         'is_valid': 'is_valid',
         'has_threedimodel': 'has_threedimodel',
-        'tags': 'tags'
+        'tags': 'tags',
+        'cloned_from': 'cloned_from',
+        'cloned_from_revision_id': 'cloned_from_revision_id',
+        'cloned_from_schematisation_id': 'cloned_from_schematisation_id'
     }
 
-    def __init__(self, url=None, id=None, created=None, schematisation=None, schematisation_id=None, number=None, sqlite=None, rasters=None, archived=None, commit_date=None, commit_user=None, commit_first_name=None, commit_last_name=None, commit_message=None, is_valid=None, has_threedimodel=None, tags=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
+    def __init__(self, url=None, id=None, created=None, schematisation=None, schematisation_id=None, number=None, sqlite=None, rasters=None, archived=None, commit_date=None, commit_user=None, commit_first_name=None, commit_last_name=None, commit_message=None, is_valid=None, has_threedimodel=None, tags=None, cloned_from=None, cloned_from_revision_id=None, cloned_from_schematisation_id=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
         """SchematisationRevision - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -104,6 +110,9 @@ class SchematisationRevision(object):
         self._is_valid = None
         self._has_threedimodel = None
         self._tags = None
+        self._cloned_from = None
+        self._cloned_from_revision_id = None
+        self._cloned_from_schematisation_id = None
         self.discriminator = None
 
         if url is not None:
@@ -132,6 +141,9 @@ class SchematisationRevision(object):
             self.has_threedimodel = has_threedimodel
         if tags is not None:
             self.tags = tags
+        self.cloned_from = cloned_from
+        self.cloned_from_revision_id = cloned_from_revision_id
+        self.cloned_from_schematisation_id = cloned_from_schematisation_id
 
     @property
     def url(self):
@@ -493,6 +505,75 @@ class SchematisationRevision(object):
         """
 
         self._tags = tags
+
+    @property
+    def cloned_from(self):
+        """Gets the cloned_from of this SchematisationRevision.  # noqa: E501
+
+        The revision that this revision was cloned from  # noqa: E501
+
+        :return: The cloned_from of this SchematisationRevision.  # noqa: E501
+        :rtype: str
+        """
+        return self._cloned_from
+
+    @cloned_from.setter
+    def cloned_from(self, cloned_from):
+        """Sets the cloned_from of this SchematisationRevision.
+
+        The revision that this revision was cloned from  # noqa: E501
+
+        :param cloned_from: The cloned_from of this SchematisationRevision.  # noqa: E501
+        :type: str
+        """
+
+        self._cloned_from = cloned_from
+
+    @property
+    def cloned_from_revision_id(self):
+        """Gets the cloned_from_revision_id of this SchematisationRevision.  # noqa: E501
+
+        The id of the revision that this revision was cloned from  # noqa: E501
+
+        :return: The cloned_from_revision_id of this SchematisationRevision.  # noqa: E501
+        :rtype: int
+        """
+        return self._cloned_from_revision_id
+
+    @cloned_from_revision_id.setter
+    def cloned_from_revision_id(self, cloned_from_revision_id):
+        """Sets the cloned_from_revision_id of this SchematisationRevision.
+
+        The id of the revision that this revision was cloned from  # noqa: E501
+
+        :param cloned_from_revision_id: The cloned_from_revision_id of this SchematisationRevision.  # noqa: E501
+        :type: int
+        """
+
+        self._cloned_from_revision_id = cloned_from_revision_id
+
+    @property
+    def cloned_from_schematisation_id(self):
+        """Gets the cloned_from_schematisation_id of this SchematisationRevision.  # noqa: E501
+
+        The id of the schematisation that this revision was cloned from  # noqa: E501
+
+        :return: The cloned_from_schematisation_id of this SchematisationRevision.  # noqa: E501
+        :rtype: int
+        """
+        return self._cloned_from_schematisation_id
+
+    @cloned_from_schematisation_id.setter
+    def cloned_from_schematisation_id(self, cloned_from_schematisation_id):
+        """Sets the cloned_from_schematisation_id of this SchematisationRevision.
+
+        The id of the schematisation that this revision was cloned from  # noqa: E501
+
+        :param cloned_from_schematisation_id: The cloned_from_schematisation_id of this SchematisationRevision.  # noqa: E501
+        :type: int
+        """
+
+        self._cloned_from_schematisation_id = cloned_from_schematisation_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

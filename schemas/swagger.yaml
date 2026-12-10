@@ -3,8 +3,8 @@ info:
   title: Rana simulation API
   version: v3
   description: "Rana simulation API (latest stable version: v3) \n\nFramework release:
-    3.5.38 \n\nRana simulation core release: 3.7.3 \n\ndeployed on:  02:10PM (UTC)
-    on August 06, 2026"
+    3.5.78 \n\nRana simulation core release: 3.7.5 \n\ndeployed on:  10:23AM (UTC)
+    on December 10, 2026"
   contact:
     email: info@nelen-schuurmans.nl
   license:
@@ -4508,6 +4508,46 @@ paths:
                 items:
                   $ref: '#/components/schemas/OrganisationRole'
           description: ''
+  /v3/organisations/{unique_id}/set_rana_tenant_id/:
+    put:
+      operationId: organisations_set_rana_tenant_id
+      description: Set the rana_tenant_id for an organisation. (only allowed for superusers)
+      parameters:
+      - in: path
+        name: unique_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetRanaTenant'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SetRanaTenant'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SetRanaTenant'
+        required: true
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organisation'
+          description: ''
+      x-codegen-request-body-name: data
   /v3/organisations/{unique_id}/users/:
     get:
       operationId: organisations_users_list
@@ -4715,6 +4755,35 @@ paths:
                 $ref: '#/components/schemas/OrganisationUser'
           description: ''
       x-codegen-request-body-name: data
+  /v3/package-versions/:
+    get:
+      operationId: package_versions_list
+      description: Retrieve package versions stored in Redis
+      tags:
+      - v3
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  additionalProperties:
+                    type: string
+                  example:
+                    threedi-schema: 0.300.0
+          description: Mapping of package names to their versions
+        '404':
+          description: Package version information not found
   /v3/permissions/:
     get:
       operationId: permissions_list
@@ -6398,6 +6467,415 @@ paths:
               schema:
                 $ref: '#/components/schemas/Role'
           description: ''
+  /v3/schematisation-revisions/:
+    get:
+      operationId: schematisation_revisions_list
+      description: A ViewSet for viewing revisions accross multiple schematisations.
+      parameters:
+      - in: query
+        name: archived
+        schema:
+          type: boolean
+        description: archived
+      - in: query
+        name: cloned_from__id
+        schema:
+          type: integer
+      - in: query
+        name: cloned_from__schematisation__id
+        schema:
+          type: integer
+      - in: query
+        name: commit_date
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: commit_date__date
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: commit_date__date__gt
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: commit_date__date__gte
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: commit_date__date__lt
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: commit_date__date__lte
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: commit_date__day
+        schema:
+          type: number
+      - in: query
+        name: commit_date__day__lt
+        schema:
+          type: number
+      - in: query
+        name: commit_date__gt
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: commit_date__gte
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: commit_date__lt
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: commit_date__lte
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: commit_date__month
+        schema:
+          type: number
+      - in: query
+        name: commit_date__month__lte
+        schema:
+          type: number
+      - in: query
+        name: commit_date__week
+        schema:
+          type: number
+      - in: query
+        name: commit_date__week_day
+        schema:
+          type: number
+      - in: query
+        name: commit_date__year
+        schema:
+          type: number
+      - in: query
+        name: commit_date__year__gt
+        schema:
+          type: number
+      - in: query
+        name: commit_date__year__gte
+        schema:
+          type: number
+      - in: query
+        name: commit_date__year__lt
+        schema:
+          type: number
+      - in: query
+        name: commit_date__year__lte
+        schema:
+          type: number
+      - in: query
+        name: commit_message
+        schema:
+          type: string
+      - in: query
+        name: commit_message__contains
+        schema:
+          type: string
+      - in: query
+        name: commit_message__endswith
+        schema:
+          type: string
+      - in: query
+        name: commit_message__icontains
+        schema:
+          type: string
+      - in: query
+        name: commit_message__iexact
+        schema:
+          type: string
+      - in: query
+        name: commit_message__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: commit_message__istartswith
+        schema:
+          type: string
+      - in: query
+        name: commit_message__regex
+        schema:
+          type: string
+      - in: query
+        name: commit_message__startswith
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__contains
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__endswith
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__icontains
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__iexact
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: commit_user__username__istartswith
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__regex
+        schema:
+          type: string
+      - in: query
+        name: commit_user__username__startswith
+        schema:
+          type: string
+      - in: query
+        name: committed
+        schema:
+          type: boolean
+        description: committed
+      - in: query
+        name: has_threedimodel
+        schema:
+          type: boolean
+        description: has_threedimodel
+      - in: query
+        name: is_valid
+        schema:
+          type: boolean
+        description: is_valid
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: number
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - in: query
+        name: rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: schematisation__id
+        schema:
+          type: integer
+      - in: query
+        name: schematisation__owner__name
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__contains
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__endswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__icontains
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__iexact
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: schematisation__owner__name__istartswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__regex
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__name__startswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__contains
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__endswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__icontains
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__iexact
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: schematisation__owner__unique_id__istartswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__regex
+        schema:
+          type: string
+      - in: query
+        name: schematisation__owner__unique_id__startswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__contains
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__endswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__icontains
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__iexact
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: schematisation__slug__istartswith
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__regex
+        schema:
+          type: string
+      - in: query
+        name: schematisation__slug__startswith
+        schema:
+          type: string
+      tags:
+      - v3
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSchematisationRevisionList'
+          description: ''
+  /v3/schematisation-revisions/{id}/:
+    get:
+      operationId: schematisation_revisions_read
+      description: A ViewSet for viewing revisions accross multiple schematisations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this revision.
+        required: true
+      tags:
+      - v3
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchematisationRevision'
+          description: ''
   /v3/schematisations/:
     get:
       operationId: schematisations_list
@@ -6803,15 +7281,6 @@ paths:
         schema:
           type: string
       - in: query
-        name: rana_project_id__in
-        schema:
-          type: array
-          items:
-            type: string
-        description: Multiple values may be separated by commas.
-        explode: false
-        style: form
-      - in: query
         name: rana_project_id__isnull
         schema:
           type: boolean
@@ -6819,15 +7288,6 @@ paths:
         name: rana_tenant_id
         schema:
           type: string
-      - in: query
-        name: rana_tenant_id__in
-        schema:
-          type: array
-          items:
-            type: string
-        description: Multiple values may be separated by commas.
-        explode: false
-        style: form
       - in: query
         name: rana_tenant_id__isnull
         schema:
@@ -7507,6 +7967,51 @@ paths:
               schema:
                 $ref: '#/components/schemas/SchematisationRevision'
           description: ''
+    put:
+      operationId: schematisations_revisions_update
+      description: Manage revisions of schematisations.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this revision.
+        required: true
+      - in: path
+        name: schematisation_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SchematisationRevision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SchematisationRevision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SchematisationRevision'
+        required: true
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SchematisationRevision'
+          description: ''
+      x-codegen-request-body-name: data
     patch:
       operationId: schematisations_revisions_partial_update
       description: Manage revisions of schematisations.
@@ -9065,6 +9570,22 @@ paths:
         name: organisation__unique_id
         schema:
           type: string
+      - in: query
+        name: rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: rana_tenant_id__isnull
+        schema:
+          type: boolean
       - in: query
         name: started_from
         schema:
@@ -21441,6 +21962,147 @@ paths:
               schema:
                 $ref: '#/components/schemas/PaginatedPostProcessingStatusHistoryList'
           description: ''
+  /v3/simulations/{simulation_pk}/results/post_processing/rana/:
+    get:
+      operationId: simulations_results_post_processing_rana_list
+      description: |-
+        A Custom ViewSet for creating, listing or deleting
+        a RanaPostProcessing resource. It includes a custom
+        destroy action (with detail=False) as a Simulation
+        can have only one RanaPostProcessing object.
+
+        Three conditions are validated when creating an resource:
+        - The simulation must have a rana_project_id.
+        - The simulation may not already have a RanaPostProcessing resource.
+        - The simulation result files may not have been removed already.
+
+        Payload example
+        ```
+        {
+            "project_path": "my_project/results"
+        }
+        ```
+      parameters:
+      - in: path
+        name: simulation_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v3
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '404':
+          description: resource rana postprocessing not found
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RanaPostProcessing'
+          description: ''
+    post:
+      operationId: simulations_results_post_processing_rana_create
+      description: |-
+        A Custom ViewSet for creating, listing or deleting
+        a RanaPostProcessing resource. It includes a custom
+        destroy action (with detail=False) as a Simulation
+        can have only one RanaPostProcessing object.
+
+        Three conditions are validated when creating an resource:
+        - The simulation must have a rana_project_id.
+        - The simulation may not already have a RanaPostProcessing resource.
+        - The simulation result files may not have been removed already.
+
+        Payload example
+        ```
+        {
+            "project_path": "my_project/results"
+        }
+        ```
+      parameters:
+      - in: path
+        name: simulation_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RanaPostProcessing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RanaPostProcessing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RanaPostProcessing'
+        required: true
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RanaPostProcessing'
+          description: ''
+      x-codegen-request-body-name: data
+  /v3/simulations/{simulation_pk}/results/post_processing/rana/delete/:
+    delete:
+      operationId: simulations_results_post_processing_rana_delete
+      description: |-
+        A Custom ViewSet for creating, listing or deleting
+        a RanaPostProcessing resource. It includes a custom
+        destroy action (with detail=False) as a Simulation
+        can have only one RanaPostProcessing object.
+
+        Three conditions are validated when creating an resource:
+        - The simulation must have a rana_project_id.
+        - The simulation may not already have a RanaPostProcessing resource.
+        - The simulation result files may not have been removed already.
+
+        Payload example
+        ```
+        {
+            "project_path": "my_project/results"
+        }
+        ```
+      parameters:
+      - in: path
+        name: simulation_pk
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v3
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '404':
+          description: resource rana postprocessing not found
+        '204':
+          description: deleted resource rana postprocessing
   /v3/simulations/{simulation_pk}/settings/aggregation/:
     get:
       operationId: simulations_settings_aggregation_list
@@ -24148,6 +24810,27 @@ paths:
         schema:
           type: string
       - in: query
+        name: organisation__unique_id
+        schema:
+          type: string
+        description: organisation__unique_id
+      - in: query
+        name: rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: rana_tenant_id__isnull
+        schema:
+          type: boolean
+      - in: query
         name: simulation__compute_cluster__name
         schema:
           type: string
@@ -24583,6 +25266,27 @@ paths:
         description: Which field to use when ordering the results.
         schema:
           type: string
+      - in: query
+        name: organisation__unique_id
+        schema:
+          type: string
+        description: organisation__unique_id
+      - in: query
+        name: rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: rana_tenant_id__isnull
+        schema:
+          type: boolean
       - in: query
         name: simulation__compute_cluster__name
         schema:
@@ -25217,6 +25921,22 @@ paths:
         name: revision__schematisation__owner__unique_id
         schema:
           type: string
+      - in: query
+        name: revision__schematisation__rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: revision__schematisation__rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__rana_tenant_id__isnull
+        schema:
+          type: boolean
       - in: query
         name: revision__schematisation__tags__in
         schema:
@@ -26505,6 +27225,576 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RasterOptions'
+          description: ''
+  /v3/threedimodels/{id}/simulation_templates/:
+    get:
+      operationId: threedimodels_simulation_templates
+      description: A simple ViewSet for viewing threedimodels
+      parameters:
+      - in: query
+        name: created__date
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: created__date__gt
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: created__date__gte
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: created__date__lt
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: created__date__lte
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: created__day
+        schema:
+          type: number
+      - in: query
+        name: created__day__lt
+        schema:
+          type: number
+      - in: query
+        name: created__hour
+        schema:
+          type: number
+      - in: query
+        name: created__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: created__minute
+        schema:
+          type: number
+      - in: query
+        name: created__month
+        schema:
+          type: number
+      - in: query
+        name: created__month__lte
+        schema:
+          type: number
+      - in: query
+        name: created__quarter
+        schema:
+          type: number
+      - in: query
+        name: created__range
+        schema:
+          type: array
+          items:
+            type: string
+            format: date-time
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: created__second
+        schema:
+          type: number
+      - in: query
+        name: created__time
+        schema:
+          type: string
+          format: time
+      - in: query
+        name: created__week
+        schema:
+          type: number
+      - in: query
+        name: created__week_day
+        schema:
+          type: number
+      - in: query
+        name: created__year
+        schema:
+          type: number
+      - in: query
+        name: created__year__gt
+        schema:
+          type: number
+      - in: query
+        name: created__year__gte
+        schema:
+          type: number
+      - in: query
+        name: created__year__lt
+        schema:
+          type: number
+      - in: query
+        name: created__year__lte
+        schema:
+          type: number
+      - in: query
+        name: disabled
+        schema:
+          type: boolean
+      - in: query
+        name: epsg
+        schema:
+          type: integer
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this threedi model.
+        required: true
+      - in: query
+        name: id
+        schema:
+          type: integer
+      - in: query
+        name: inp_success
+        schema:
+          type: boolean
+      - in: query
+        name: inpy_version__active
+        schema:
+          type: boolean
+      - in: query
+        name: inpy_version__slug
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__contains
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__endswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__icontains
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__iexact
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: inpy_version__slug__istartswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__regex
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__slug__startswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__contains
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__endswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__icontains
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__iexact
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: inpy_version__threedi_version__istartswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__regex
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedi_version__startswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__contains
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__endswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__icontains
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__iexact
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: inpy_version__threedicore_version__istartswith
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__regex
+        schema:
+          type: string
+      - in: query
+        name: inpy_version__threedicore_version__startswith
+        schema:
+          type: string
+      - in: query
+        name: is_generating
+        schema:
+          type: boolean
+        description: is_generating
+      - in: query
+        name: is_valid
+        schema:
+          type: boolean
+      - in: query
+        name: name
+        schema:
+          type: string
+      - in: query
+        name: name__contains
+        schema:
+          type: string
+      - in: query
+        name: name__endswith
+        schema:
+          type: string
+      - in: query
+        name: name__icontains
+        schema:
+          type: string
+      - in: query
+        name: name__iexact
+        schema:
+          type: string
+      - in: query
+        name: name__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: name__istartswith
+        schema:
+          type: string
+      - in: query
+        name: name__regex
+        schema:
+          type: string
+      - in: query
+        name: name__startswith
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: revision__commit_user__username
+        schema:
+          type: string
+      - in: query
+        name: revision__commit_user__username__istartswith
+        schema:
+          type: string
+      - in: query
+        name: revision__hash
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__contains
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__endswith
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__icontains
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__iexact
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: revision__hash__istartswith
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__regex
+        schema:
+          type: string
+      - in: query
+        name: revision__hash__startswith
+        schema:
+          type: string
+      - in: query
+        name: revision__id
+        schema:
+          type: integer
+      - in: query
+        name: revision__is_pinned
+        schema:
+          type: boolean
+      - in: query
+        name: revision__number
+        schema:
+          type: integer
+      - in: query
+        name: revision__number__gt
+        schema:
+          type: integer
+      - in: query
+        name: revision__number__gte
+        schema:
+          type: integer
+      - in: query
+        name: revision__number__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: revision__number__lt
+        schema:
+          type: integer
+      - in: query
+        name: revision__number__lte
+        schema:
+          type: integer
+      - in: query
+        name: revision__repository__organisation__unique_id
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__contains
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__endswith
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__icontains
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__iexact
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: revision__repository__organisation__unique_id__istartswith
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__regex
+        schema:
+          type: string
+      - in: query
+        name: revision__repository__organisation__unique_id__startswith
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__id
+        schema:
+          type: integer
+      - in: query
+        name: revision__schematisation__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: revision__schematisation__name
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__contains
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__endswith
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__icontains
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__iexact
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: revision__schematisation__name__istartswith
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__regex
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__name__startswith
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__owner__unique_id
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: revision__schematisation__rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: revision__schematisation__rana_tenant_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: revision__schematisation__tags__in
+        schema:
+          type: string
+        description: revision__schematisation__tags__in
+      - in: query
+        name: slug
+        schema:
+          type: string
+      - in: query
+        name: slug__contains
+        schema:
+          type: string
+      - in: query
+        name: slug__endswith
+        schema:
+          type: string
+      - in: query
+        name: slug__icontains
+        schema:
+          type: string
+      - in: query
+        name: slug__iexact
+        schema:
+          type: string
+      - in: query
+        name: slug__in
+        schema:
+          type: array
+          items:
+            type: string
+        description: Multiple values may be separated by commas.
+        explode: false
+        style: form
+      - in: query
+        name: slug__istartswith
+        schema:
+          type: string
+      - in: query
+        name: slug__regex
+        schema:
+          type: string
+      - in: query
+        name: slug__startswith
+        schema:
+          type: string
+      tags:
+      - v3
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Template'
           description: ''
   /v3/threedimodels/{id}/tables/download/:
     get:
@@ -28342,6 +29632,27 @@ paths:
         schema:
           type: string
       - in: query
+        name: organisation__unique_id
+        schema:
+          type: string
+        description: organisation__unique_id
+      - in: query
+        name: rana_project_id
+        schema:
+          type: string
+      - in: query
+        name: rana_project_id__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: rana_tenant_id
+        schema:
+          type: string
+      - in: query
+        name: rana_tenant_id__isnull
+        schema:
+          type: boolean
+      - in: query
         name: simulation__active_status__name
         schema:
           type: string
@@ -29116,6 +30427,45 @@ paths:
               schema:
                 $ref: '#/components/schemas/Template'
           description: ''
+    put:
+      operationId: simulation_templates_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this template.
+        required: true
+      tags:
+      - v3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Template'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Template'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Template'
+        required: true
+      security:
+      - Bearer: []
+      - OAuth2Bearer: []
+      - ApiKeyBasic: []
+      - Session: []
+      - Basic: []
+      - Bearer: []
+      - OAuth2: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Template'
+          description: ''
+      x-codegen-request-body-name: data
     patch:
       operationId: simulation_templates_partial_update
       parameters:
@@ -29201,7 +30551,7 @@ paths:
           "clone_events":              # if true, clone events like rain/sources & sinks etc.
           "clone_initials":            # if true, clone initial waterlevels
           "clone_settings":            # if true, clone simulation settings, like physical settings etc.
-          "threedimodel_id":           # copy simulation template to threedimodel
+          "threedimodel_id":           # optionally create a simulation on a different threedimodel
           "started_from":              # platform from which the simulation was started
         }
       tags:
@@ -29273,7 +30623,7 @@ components:
           description: |-
             Only allowed for name values: 'start', 'initialize' or 'queue Simulation runner version used to execute the simulation. If not filled in the default version is used. (Note: used for testing new calccore releases on the staging environment. On production only the default version can be picked)
 
-            * `3.5.38-3.7.3` - 3.5.38-3.7.3
+            * `3.5.78-3.7.5` - 3.5.78-3.7.5
             * `3.2.17-2.3.6` - 3.2.17-2.3.6
       required:
       - name
@@ -29691,11 +31041,17 @@ components:
     CloneRevision:
       type: object
       properties:
+        schematisation_id:
+          type: integer
+          nullable: true
+          description: The schematisation id to clone the revision to
         schematisation_name:
           type: string
+          nullable: true
           maxLength: 256
         schematisation_description:
           type: string
+          nullable: true
           description: Optional description for the new schematisation
           maxLength: 1024
         rana_project_id:
@@ -29708,10 +31064,9 @@ components:
           description: Optional rana tenant id (only superusers can modify this field)
         created_by:
           type: string
+          nullable: true
           description: Optional created_by cognito UUID (only superusers can modify
             this field)
-      required:
-      - schematisation_name
     Commit:
       type: object
       properties:
@@ -31999,6 +33354,8 @@ components:
           items: {}
         organisation:
           type: string
+          title: Organisation.unique_id
+          description: The unique_id of an organisation
         start_datetime:
           type: string
           format: date-time
@@ -34075,6 +35432,10 @@ components:
           maxLength: 255
         settings:
           $ref: '#/components/schemas/OrganisationSettings'
+        rana_tenant_id:
+          type: string
+          nullable: true
+          readOnly: true
       required:
       - name
       - unique_id
@@ -38330,6 +39691,10 @@ components:
           maxLength: 255
         settings:
           $ref: '#/components/schemas/OrganisationSettings'
+        rana_tenant_id:
+          type: string
+          nullable: true
+          readOnly: true
     PatchedOrganisationUserRolePatch:
       type: object
       description: For the role PATCH on users.
@@ -38899,8 +40264,7 @@ components:
         rana_tenant_id:
           type: string
           nullable: true
-          description: ID of the tenant in Rana. (only superusers can modify this
-            field)
+          readOnly: true
     PatchedSimulationStatus:
       type: object
       description: |-
@@ -39064,6 +40428,16 @@ components:
           readOnly: true
         started_from:
           type: string
+        rana_tenant_id:
+          type: string
+          nullable: true
+          readOnly: true
+        rana_project_id:
+          type: string
+          readOnly: true
+          nullable: true
+          description: ID of the project in Rana. (only superusers can modify this
+            field)
     PatchedStableThresholdSavedState:
       type: object
       description: |-
@@ -39306,6 +40680,7 @@ components:
           pattern: ^[-a-zA-Z0-9_]+$
         disabled:
           type: boolean
+          default: false
           description: Disable the model.
         is_valid:
           type: boolean
@@ -40639,21 +42014,18 @@ components:
           nullable: true
           readOnly: true
         metadata_version:
-          type: number
-          format: double
+          type: string
           readOnly: true
         start_time_sim:
           type: string
-          format: date-time
           readOnly: true
         end_time_sim:
           type: string
-          format: date-time
           readOnly: true
         results:
           $ref: '#/components/schemas/Result'
         settings:
-          $ref: '#/components/schemas/Settings'
+          $ref: '#/components/schemas/PostProcessingOverviewSettings'
         model_name:
           type: string
           readOnly: true
@@ -40686,6 +42058,11 @@ components:
       required:
       - results
       - settings
+    PostProcessingOverviewSettings:
+      type: object
+      properties:
+        damage_estimation:
+          $ref: '#/components/schemas/DamageEstimation'
     PostProcessingQueue:
       type: object
       description: |-
@@ -40901,6 +42278,25 @@ components:
       - node_id
       - start_time
       - subscribe
+    RanaPostProcessing:
+      type: object
+      description: |-
+        A type of `ModelSerializer` that uses
+        hyperlinked relationships with compound keys instead
+        of primary key relationships.  Specifically:
+        * A 'url' field is included instead of the 'id' field.
+        * Relationships to other instances are hyperlinks, instead of primary keys.
+        NOTE: this only works with DRF 3.1.0 and above.
+      properties:
+        simulation:
+          type: string
+          format: uri
+          readOnly: true
+        project_path:
+          type: string
+          maxLength: 255
+      required:
+      - project_path
     Raster:
       type: object
       description: |-
@@ -41843,8 +43239,7 @@ components:
         rana_tenant_id:
           type: string
           nullable: true
-          description: ID of the tenant in Rana. (only superusers can modify this
-            field)
+          readOnly: true
       required:
       - name
     SchematisationRevision:
@@ -41931,11 +43326,30 @@ components:
           example:
           - tag_1
           - tag_2
-    Settings:
+        cloned_from:
+          type: string
+          format: uri
+          readOnly: true
+          nullable: true
+          description: The revision that this revision was cloned from
+        cloned_from_revision_id:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: The id of the revision that this revision was cloned from
+        cloned_from_schematisation_id:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: The id of the schematisation that this revision was cloned
+            from
+    SetRanaTenant:
       type: object
       properties:
-        damage_estimation:
-          $ref: '#/components/schemas/DamageEstimation'
+        rana_tenant_id:
+          type: string
+      required:
+      - rana_tenant_id
     Simulation:
       type: object
       properties:
@@ -42014,6 +43428,16 @@ components:
           readOnly: true
         started_from:
           type: string
+        rana_tenant_id:
+          type: string
+          nullable: true
+          readOnly: true
+        rana_project_id:
+          type: string
+          readOnly: true
+          nullable: true
+          description: ID of the project in Rana. (only superusers can modify this
+            field)
       required:
       - name
       - organisation
@@ -42063,14 +43487,14 @@ components:
       - TIMEOUT
     SimulationRunnerEnum:
       enum:
-      - 3.5.38-3.7.3
+      - 3.5.78-3.7.5
       - 3.2.17-2.3.6
       type: string
       description: |-
-        * `3.5.38-3.7.3` - 3.5.38-3.7.3
+        * `3.5.78-3.7.5` - 3.5.78-3.7.5
         * `3.2.17-2.3.6` - 3.2.17-2.3.6
       x-enum-varnames:
-      - _3_5_38_3_7_3
+      - _3_5_78_3_7_5
       - _3_2_17_2_3_6
     SimulationSettingsOverview:
       type: object
@@ -42318,6 +43742,16 @@ components:
           readOnly: true
         started_from:
           type: string
+        rana_tenant_id:
+          type: string
+          nullable: true
+          readOnly: true
+        rana_project_id:
+          type: string
+          readOnly: true
+          nullable: true
+          description: ID of the project in Rana. (only superusers can modify this
+            field)
       required:
       - name
     Sqlite:
@@ -42703,6 +44137,7 @@ components:
           pattern: ^[-a-zA-Z0-9_]+$
         disabled:
           type: boolean
+          default: false
           description: Disable the model.
         is_valid:
           type: boolean

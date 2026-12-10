@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -215,6 +215,7 @@ class FromTemplate(object):
     def organisation(self):
         """Gets the organisation of this FromTemplate.  # noqa: E501
 
+        The unique_id of an organisation  # noqa: E501
 
         :return: The organisation of this FromTemplate.  # noqa: E501
         :rtype: str
@@ -225,6 +226,7 @@ class FromTemplate(object):
     def organisation(self, organisation):
         """Sets the organisation of this FromTemplate.
 
+        The unique_id of an organisation  # noqa: E501
 
         :param organisation: The organisation of this FromTemplate.  # noqa: E501
         :type: str

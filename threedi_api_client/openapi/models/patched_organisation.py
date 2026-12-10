@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -39,7 +39,8 @@ class PatchedOrganisation(object):
         'url': 'str',
         'unique_id': 'str',
         'name': 'str',
-        'settings': 'OrganisationSettings'
+        'settings': 'OrganisationSettings',
+        'rana_tenant_id': 'str'
     }
 
     required_fields = [
@@ -49,10 +50,11 @@ class PatchedOrganisation(object):
         'url': 'url',
         'unique_id': 'unique_id',
         'name': 'name',
-        'settings': 'settings'
+        'settings': 'settings',
+        'rana_tenant_id': 'rana_tenant_id'
     }
 
-    def __init__(self, url=None, unique_id=None, name=None, settings=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
+    def __init__(self, url=None, unique_id=None, name=None, settings=None, rana_tenant_id=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
         """PatchedOrganisation - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -65,6 +67,7 @@ class PatchedOrganisation(object):
         self._unique_id = None
         self._name = None
         self._settings = None
+        self._rana_tenant_id = None
         self.discriminator = None
 
         if url is not None:
@@ -75,6 +78,7 @@ class PatchedOrganisation(object):
             self.name = name
         if settings is not None:
             self.settings = settings
+        self.rana_tenant_id = rana_tenant_id
 
     @property
     def url(self):
@@ -165,6 +169,27 @@ class PatchedOrganisation(object):
         """
 
         self._settings = settings
+
+    @property
+    def rana_tenant_id(self):
+        """Gets the rana_tenant_id of this PatchedOrganisation.  # noqa: E501
+
+
+        :return: The rana_tenant_id of this PatchedOrganisation.  # noqa: E501
+        :rtype: str
+        """
+        return self._rana_tenant_id
+
+    @rana_tenant_id.setter
+    def rana_tenant_id(self, rana_tenant_id):
+        """Sets the rana_tenant_id of this PatchedOrganisation.
+
+
+        :param rana_tenant_id: The rana_tenant_id of this PatchedOrganisation.  # noqa: E501
+        :type: str
+        """
+
+        self._rana_tenant_id = rana_tenant_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

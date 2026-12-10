@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -55,7 +55,9 @@ class Simulation(object):
         'threedicore_version': 'str',
         'cloned_from': 'str',
         'compute_cluster': 'str',
-        'started_from': 'str'
+        'started_from': 'str',
+        'rana_tenant_id': 'str',
+        'rana_project_id': 'str'
     }
 
     required_fields = [
@@ -85,10 +87,12 @@ class Simulation(object):
         'threedicore_version': 'threedicore_version',
         'cloned_from': 'cloned_from',
         'compute_cluster': 'compute_cluster',
-        'started_from': 'started_from'
+        'started_from': 'started_from',
+        'rana_tenant_id': 'rana_tenant_id',
+        'rana_project_id': 'rana_project_id'
     }
 
-    def __init__(self, url=None, slug=None, uuid=None, name=None, tags=None, created=None, threedimodel=None, organisation=None, organisation_name=None, user=None, start_datetime=None, end_datetime=None, duration=None, duration_humanized=None, threedimodel_id=None, id=None, threedicore_version=None, cloned_from=None, compute_cluster=None, started_from=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
+    def __init__(self, url=None, slug=None, uuid=None, name=None, tags=None, created=None, threedimodel=None, organisation=None, organisation_name=None, user=None, start_datetime=None, end_datetime=None, duration=None, duration_humanized=None, threedimodel_id=None, id=None, threedicore_version=None, cloned_from=None, compute_cluster=None, started_from=None, rana_tenant_id=None, rana_project_id=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
         """Simulation - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -117,6 +121,8 @@ class Simulation(object):
         self._cloned_from = None
         self._compute_cluster = None
         self._started_from = None
+        self._rana_tenant_id = None
+        self._rana_project_id = None
         self.discriminator = None
 
         if url is not None:
@@ -154,6 +160,8 @@ class Simulation(object):
             self.compute_cluster = compute_cluster
         if started_from is not None:
             self.started_from = started_from
+        self.rana_tenant_id = rana_tenant_id
+        self.rana_project_id = rana_project_id
 
     @property
     def url(self):
@@ -601,6 +609,50 @@ class Simulation(object):
         """
 
         self._started_from = started_from
+
+    @property
+    def rana_tenant_id(self):
+        """Gets the rana_tenant_id of this Simulation.  # noqa: E501
+
+
+        :return: The rana_tenant_id of this Simulation.  # noqa: E501
+        :rtype: str
+        """
+        return self._rana_tenant_id
+
+    @rana_tenant_id.setter
+    def rana_tenant_id(self, rana_tenant_id):
+        """Sets the rana_tenant_id of this Simulation.
+
+
+        :param rana_tenant_id: The rana_tenant_id of this Simulation.  # noqa: E501
+        :type: str
+        """
+
+        self._rana_tenant_id = rana_tenant_id
+
+    @property
+    def rana_project_id(self):
+        """Gets the rana_project_id of this Simulation.  # noqa: E501
+
+        ID of the project in Rana. (only superusers can modify this field)  # noqa: E501
+
+        :return: The rana_project_id of this Simulation.  # noqa: E501
+        :rtype: str
+        """
+        return self._rana_project_id
+
+    @rana_project_id.setter
+    def rana_project_id(self, rana_project_id):
+        """Sets the rana_project_id of this Simulation.
+
+        ID of the project in Rana. (only superusers can modify this field)  # noqa: E501
+
+        :param rana_project_id: The rana_project_id of this Simulation.  # noqa: E501
+        :type: str
+        """
+
+        self._rana_project_id = rana_project_id
 
     def to_dict(self):
         """Returns the model properties as a dict"""

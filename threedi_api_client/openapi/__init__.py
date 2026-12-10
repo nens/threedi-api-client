@@ -5,7 +5,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -314,6 +314,7 @@ from threedi_api_client.openapi.models.physical_settings import PhysicalSettings
 from threedi_api_client.openapi.models.point import Point
 from threedi_api_client.openapi.models.polygon import Polygon
 from threedi_api_client.openapi.models.post_processing_overview import PostProcessingOverview
+from threedi_api_client.openapi.models.post_processing_overview_settings import PostProcessingOverviewSettings
 from threedi_api_client.openapi.models.post_processing_queue import PostProcessingQueue
 from threedi_api_client.openapi.models.post_processing_status import PostProcessingStatus
 from threedi_api_client.openapi.models.post_processing_status_enum import PostProcessingStatusEnum
@@ -325,6 +326,7 @@ from threedi_api_client.openapi.models.pump_discharge_graph import PumpDischarge
 from threedi_api_client.openapi.models.pump_discharge_graph_request import PumpDischargeGraphRequest
 from threedi_api_client.openapi.models.rain_graph import RainGraph
 from threedi_api_client.openapi.models.rain_graph_request import RainGraphRequest
+from threedi_api_client.openapi.models.rana_post_processing import RanaPostProcessing
 from threedi_api_client.openapi.models.raster import Raster
 from threedi_api_client.openapi.models.raster_create import RasterCreate
 from threedi_api_client.openapi.models.raster_edit import RasterEdit
@@ -348,6 +350,7 @@ from threedi_api_client.openapi.models.saved_state_type_enum import SavedStateTy
 from threedi_api_client.openapi.models.saved_state_variable_enum import SavedStateVariableEnum
 from threedi_api_client.openapi.models.schematisation import Schematisation
 from threedi_api_client.openapi.models.schematisation_revision import SchematisationRevision
+from threedi_api_client.openapi.models.set_rana_tenant import SetRanaTenant
 from threedi_api_client.openapi.models.settings import Settings
 from threedi_api_client.openapi.models.simulation import Simulation
 from threedi_api_client.openapi.models.simulation_channel import SimulationChannel

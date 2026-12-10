@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -38,11 +38,11 @@ class PostProcessingOverview(object):
     openapi_types = {
         'username': 'str',
         'external_user_id': 'str',
-        'metadata_version': 'float',
-        'start_time_sim': 'datetime',
-        'end_time_sim': 'datetime',
+        'metadata_version': 'str',
+        'start_time_sim': 'str',
+        'end_time_sim': 'str',
         'results': 'Result',
-        'settings': 'Settings',
+        'settings': 'PostProcessingOverviewSettings',
         'model_name': 'str',
         'simulation_name': 'str',
         'scenario_name': 'str',
@@ -183,7 +183,7 @@ class PostProcessingOverview(object):
 
 
         :return: The metadata_version of this PostProcessingOverview.  # noqa: E501
-        :rtype: float
+        :rtype: str
         """
         return self._metadata_version
 
@@ -193,7 +193,7 @@ class PostProcessingOverview(object):
 
 
         :param metadata_version: The metadata_version of this PostProcessingOverview.  # noqa: E501
-        :type: float
+        :type: str
         """
 
         self._metadata_version = metadata_version
@@ -204,7 +204,7 @@ class PostProcessingOverview(object):
 
 
         :return: The start_time_sim of this PostProcessingOverview.  # noqa: E501
-        :rtype: datetime
+        :rtype: str
         """
         return self._start_time_sim
 
@@ -214,7 +214,7 @@ class PostProcessingOverview(object):
 
 
         :param start_time_sim: The start_time_sim of this PostProcessingOverview.  # noqa: E501
-        :type: datetime
+        :type: str
         """
 
         self._start_time_sim = start_time_sim
@@ -225,7 +225,7 @@ class PostProcessingOverview(object):
 
 
         :return: The end_time_sim of this PostProcessingOverview.  # noqa: E501
-        :rtype: datetime
+        :rtype: str
         """
         return self._end_time_sim
 
@@ -235,7 +235,7 @@ class PostProcessingOverview(object):
 
 
         :param end_time_sim: The end_time_sim of this PostProcessingOverview.  # noqa: E501
-        :type: datetime
+        :type: str
         """
 
         self._end_time_sim = end_time_sim
@@ -269,7 +269,7 @@ class PostProcessingOverview(object):
 
 
         :return: The settings of this PostProcessingOverview.  # noqa: E501
-        :rtype: Settings
+        :rtype: PostProcessingOverviewSettings
         """
         return self._settings
 
@@ -279,7 +279,7 @@ class PostProcessingOverview(object):
 
 
         :param settings: The settings of this PostProcessingOverview.  # noqa: E501
-        :type: Settings
+        :type: PostProcessingOverviewSettings
         """
         if self.local_vars_configuration.client_side_validation and settings is None:  # noqa: E501
             self.__handle_validation_error("Invalid value for `settings`, must not be `None`")  # noqa: E501

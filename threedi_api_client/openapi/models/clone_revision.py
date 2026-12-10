@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -36,6 +36,7 @@ class CloneRevision(object):
                             and the value is json key in definition.
     """
     openapi_types = {
+        'schematisation_id': 'int',
         'schematisation_name': 'str',
         'schematisation_description': 'str',
         'rana_project_id': 'str',
@@ -44,10 +45,10 @@ class CloneRevision(object):
     }
 
     required_fields = [
-       'schematisation_name',
     ]
 
     attribute_map = {
+        'schematisation_id': 'schematisation_id',
         'schematisation_name': 'schematisation_name',
         'schematisation_description': 'schematisation_description',
         'rana_project_id': 'rana_project_id',
@@ -55,7 +56,7 @@ class CloneRevision(object):
         'created_by': 'created_by'
     }
 
-    def __init__(self, schematisation_name=None, schematisation_description=None, rana_project_id=None, rana_tenant_id=None, created_by=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
+    def __init__(self, schematisation_id=None, schematisation_name=None, schematisation_description=None, rana_project_id=None, rana_tenant_id=None, created_by=None, local_vars_configuration=None, fetched_from_api=False):  # noqa: E501
         """CloneRevision - a model defined in OpenAPI"""  # noqa: E501
         if local_vars_configuration is None:
             local_vars_configuration = Configuration()
@@ -64,6 +65,7 @@ class CloneRevision(object):
         # True if data is coming from API
         self._fetched_from_api = fetched_from_api
 
+        self._schematisation_id = None
         self._schematisation_name = None
         self._schematisation_description = None
         self._rana_project_id = None
@@ -71,13 +73,35 @@ class CloneRevision(object):
         self._created_by = None
         self.discriminator = None
 
+        self.schematisation_id = schematisation_id
         self.schematisation_name = schematisation_name
-        if schematisation_description is not None:
-            self.schematisation_description = schematisation_description
+        self.schematisation_description = schematisation_description
         self.rana_project_id = rana_project_id
         self.rana_tenant_id = rana_tenant_id
-        if created_by is not None:
-            self.created_by = created_by
+        self.created_by = created_by
+
+    @property
+    def schematisation_id(self):
+        """Gets the schematisation_id of this CloneRevision.  # noqa: E501
+
+        The schematisation id to clone the revision to  # noqa: E501
+
+        :return: The schematisation_id of this CloneRevision.  # noqa: E501
+        :rtype: int
+        """
+        return self._schematisation_id
+
+    @schematisation_id.setter
+    def schematisation_id(self, schematisation_id):
+        """Sets the schematisation_id of this CloneRevision.
+
+        The schematisation id to clone the revision to  # noqa: E501
+
+        :param schematisation_id: The schematisation_id of this CloneRevision.  # noqa: E501
+        :type: int
+        """
+
+        self._schematisation_id = schematisation_id
 
     @property
     def schematisation_name(self):
@@ -97,8 +121,6 @@ class CloneRevision(object):
         :param schematisation_name: The schematisation_name of this CloneRevision.  # noqa: E501
         :type: str
         """
-        if self.local_vars_configuration.client_side_validation and schematisation_name is None:  # noqa: E501
-            self.__handle_validation_error("Invalid value for `schematisation_name`, must not be `None`")  # noqa: E501
         if (self.local_vars_configuration.client_side_validation and
                 schematisation_name is not None and len(schematisation_name) > 256):
             self.__handle_validation_error("Invalid value for `schematisation_name`, length must be less than or equal to `256`")  # noqa: E501

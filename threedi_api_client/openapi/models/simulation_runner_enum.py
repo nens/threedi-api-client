@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -31,7 +31,7 @@ class SimulationRunnerEnum(object):
     """
     allowed enum values
     """
-    _3_5_38_3_7_3 = "3.5.38-3.7.3"
+    _3_5_78_3_7_5 = "3.5.78-3.7.5"
     _3_2_17_2_3_6 = "3.2.17-2.3.6"
 
     """

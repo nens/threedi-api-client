@@ -6,7 +6,7 @@ History
 5.0.7 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Release 3.5.78
 
 
 5.0.6 (2026-08-06)

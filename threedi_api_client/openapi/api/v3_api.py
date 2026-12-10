@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -6376,6 +6376,161 @@ class V3Api(object):
             collection_formats=collection_formats,
             _request_auth=local_var_params.get('_request_auth'))
 
+    def organisations_set_rana_tenant_id(self, unique_id, data, **kwargs):  # noqa: E501
+        """organisations_set_rana_tenant_id  # noqa: E501
+
+        Set the rana_tenant_id for an organisation. (only allowed for superusers)  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.organisations_set_rana_tenant_id(unique_id, data, async_req=True)
+        >>> result = thread.get()
+
+        :param unique_id: (required)
+        :type unique_id: str
+        :param data: (required)
+        :type data: SetRanaTenant
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: Organisation
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.organisations_set_rana_tenant_id_with_http_info(unique_id, data, **kwargs)  # noqa: E501
+
+    def organisations_set_rana_tenant_id_with_http_info(self, unique_id, data, **kwargs):  # noqa: E501
+        """organisations_set_rana_tenant_id  # noqa: E501
+
+        Set the rana_tenant_id for an organisation. (only allowed for superusers)  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.organisations_set_rana_tenant_id_with_http_info(unique_id, data, async_req=True)
+        >>> result = thread.get()
+
+        :param unique_id: (required)
+        :type unique_id: str
+        :param data: (required)
+        :type data: SetRanaTenant
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(Organisation, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'unique_id',
+            'data'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method organisations_set_rana_tenant_id" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'unique_id' is set
+        if self.api_client.client_side_validation and ('unique_id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['unique_id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `unique_id` when calling `organisations_set_rana_tenant_id`")  # noqa: E501
+        # verify the required parameter 'data' is set
+        if self.api_client.client_side_validation and ('data' not in local_var_params or  # noqa: E501
+                                                        local_var_params['data'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `data` when calling `organisations_set_rana_tenant_id`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'unique_id' in local_var_params:
+            path_params['unique_id'] = local_var_params['unique_id']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if 'data' in local_var_params:
+            body_params = local_var_params['data']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = local_var_params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'],
+                'PUT', body_params))  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            201: "Organisation",
+        }
+
+        return self.api_client.call_api(
+            '/v3/organisations/{unique_id}/set_rana_tenant_id/', 'PUT',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
     def organisations_update(self, unique_id, data, **kwargs):  # noqa: E501
         """organisations_update  # noqa: E501
 
@@ -7125,6 +7280,134 @@ class V3Api(object):
 
         return self.api_client.call_api(
             '/v3/organisations/{unique_id}/users/{id}/', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
+    def package_versions_list(self, **kwargs):  # noqa: E501
+        """package_versions_list  # noqa: E501
+
+        Retrieve package versions stored in Redis  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.package_versions_list(async_req=True)
+        >>> result = thread.get()
+
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: list[dict(str, str)]
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.package_versions_list_with_http_info(**kwargs)  # noqa: E501
+
+    def package_versions_list_with_http_info(self, **kwargs):  # noqa: E501
+        """package_versions_list  # noqa: E501
+
+        Retrieve package versions stored in Redis  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.package_versions_list_with_http_info(async_req=True)
+        >>> result = thread.get()
+
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(list[dict(str, str)], status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method package_versions_list" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            200: "list[dict(str, str)]",
+            404: None,
+        }
+
+        return self.api_client.call_api(
+            '/v3/package-versions/', 'GET',
             path_params,
             query_params,
             header_params,
@@ -11727,6 +12010,829 @@ class V3Api(object):
             collection_formats=collection_formats,
             _request_auth=local_var_params.get('_request_auth'))
 
+    def schematisation_revisions_list(self, **kwargs):  # noqa: E501
+        """schematisation_revisions_list  # noqa: E501
+
+        A ViewSet for viewing revisions accross multiple schematisations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.schematisation_revisions_list(async_req=True)
+        >>> result = thread.get()
+
+        :param archived: archived
+        :type archived: bool
+        :param cloned_from__id:
+        :type cloned_from__id: int
+        :param cloned_from__schematisation__id:
+        :type cloned_from__schematisation__id: int
+        :param commit_date:
+        :type commit_date: datetime
+        :param commit_date__date:
+        :type commit_date__date: date
+        :param commit_date__date__gt:
+        :type commit_date__date__gt: date
+        :param commit_date__date__gte:
+        :type commit_date__date__gte: date
+        :param commit_date__date__lt:
+        :type commit_date__date__lt: date
+        :param commit_date__date__lte:
+        :type commit_date__date__lte: date
+        :param commit_date__day:
+        :type commit_date__day: float
+        :param commit_date__day__lt:
+        :type commit_date__day__lt: float
+        :param commit_date__gt:
+        :type commit_date__gt: datetime
+        :param commit_date__gte:
+        :type commit_date__gte: datetime
+        :param commit_date__lt:
+        :type commit_date__lt: datetime
+        :param commit_date__lte:
+        :type commit_date__lte: datetime
+        :param commit_date__month:
+        :type commit_date__month: float
+        :param commit_date__month__lte:
+        :type commit_date__month__lte: float
+        :param commit_date__week:
+        :type commit_date__week: float
+        :param commit_date__week_day:
+        :type commit_date__week_day: float
+        :param commit_date__year:
+        :type commit_date__year: float
+        :param commit_date__year__gt:
+        :type commit_date__year__gt: float
+        :param commit_date__year__gte:
+        :type commit_date__year__gte: float
+        :param commit_date__year__lt:
+        :type commit_date__year__lt: float
+        :param commit_date__year__lte:
+        :type commit_date__year__lte: float
+        :param commit_message:
+        :type commit_message: str
+        :param commit_message__contains:
+        :type commit_message__contains: str
+        :param commit_message__endswith:
+        :type commit_message__endswith: str
+        :param commit_message__icontains:
+        :type commit_message__icontains: str
+        :param commit_message__iexact:
+        :type commit_message__iexact: str
+        :param commit_message__in: Multiple values may be separated by commas.
+        :type commit_message__in: list[str]
+        :param commit_message__istartswith:
+        :type commit_message__istartswith: str
+        :param commit_message__regex:
+        :type commit_message__regex: str
+        :param commit_message__startswith:
+        :type commit_message__startswith: str
+        :param commit_user__username:
+        :type commit_user__username: str
+        :param commit_user__username__contains:
+        :type commit_user__username__contains: str
+        :param commit_user__username__endswith:
+        :type commit_user__username__endswith: str
+        :param commit_user__username__icontains:
+        :type commit_user__username__icontains: str
+        :param commit_user__username__iexact:
+        :type commit_user__username__iexact: str
+        :param commit_user__username__in: Multiple values may be separated by commas.
+        :type commit_user__username__in: list[str]
+        :param commit_user__username__istartswith:
+        :type commit_user__username__istartswith: str
+        :param commit_user__username__regex:
+        :type commit_user__username__regex: str
+        :param commit_user__username__startswith:
+        :type commit_user__username__startswith: str
+        :param committed: committed
+        :type committed: bool
+        :param has_threedimodel: has_threedimodel
+        :type has_threedimodel: bool
+        :param is_valid: is_valid
+        :type is_valid: bool
+        :param limit: Number of results to return per page.
+        :type limit: int
+        :param number:
+        :type number: int
+        :param offset: The initial index from which to return the results.
+        :type offset: int
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param schematisation__id:
+        :type schematisation__id: int
+        :param schematisation__owner__name:
+        :type schematisation__owner__name: str
+        :param schematisation__owner__name__contains:
+        :type schematisation__owner__name__contains: str
+        :param schematisation__owner__name__endswith:
+        :type schematisation__owner__name__endswith: str
+        :param schematisation__owner__name__icontains:
+        :type schematisation__owner__name__icontains: str
+        :param schematisation__owner__name__iexact:
+        :type schematisation__owner__name__iexact: str
+        :param schematisation__owner__name__in: Multiple values may be separated by commas.
+        :type schematisation__owner__name__in: list[str]
+        :param schematisation__owner__name__istartswith:
+        :type schematisation__owner__name__istartswith: str
+        :param schematisation__owner__name__regex:
+        :type schematisation__owner__name__regex: str
+        :param schematisation__owner__name__startswith:
+        :type schematisation__owner__name__startswith: str
+        :param schematisation__owner__unique_id:
+        :type schematisation__owner__unique_id: str
+        :param schematisation__owner__unique_id__contains:
+        :type schematisation__owner__unique_id__contains: str
+        :param schematisation__owner__unique_id__endswith:
+        :type schematisation__owner__unique_id__endswith: str
+        :param schematisation__owner__unique_id__icontains:
+        :type schematisation__owner__unique_id__icontains: str
+        :param schematisation__owner__unique_id__iexact:
+        :type schematisation__owner__unique_id__iexact: str
+        :param schematisation__owner__unique_id__in: Multiple values may be separated by commas.
+        :type schematisation__owner__unique_id__in: list[str]
+        :param schematisation__owner__unique_id__istartswith:
+        :type schematisation__owner__unique_id__istartswith: str
+        :param schematisation__owner__unique_id__regex:
+        :type schematisation__owner__unique_id__regex: str
+        :param schematisation__owner__unique_id__startswith:
+        :type schematisation__owner__unique_id__startswith: str
+        :param schematisation__slug:
+        :type schematisation__slug: str
+        :param schematisation__slug__contains:
+        :type schematisation__slug__contains: str
+        :param schematisation__slug__endswith:
+        :type schematisation__slug__endswith: str
+        :param schematisation__slug__icontains:
+        :type schematisation__slug__icontains: str
+        :param schematisation__slug__iexact:
+        :type schematisation__slug__iexact: str
+        :param schematisation__slug__in: Multiple values may be separated by commas.
+        :type schematisation__slug__in: list[str]
+        :param schematisation__slug__istartswith:
+        :type schematisation__slug__istartswith: str
+        :param schematisation__slug__regex:
+        :type schematisation__slug__regex: str
+        :param schematisation__slug__startswith:
+        :type schematisation__slug__startswith: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: PaginatedSchematisationRevisionList
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.schematisation_revisions_list_with_http_info(**kwargs)  # noqa: E501
+
+    def schematisation_revisions_list_with_http_info(self, **kwargs):  # noqa: E501
+        """schematisation_revisions_list  # noqa: E501
+
+        A ViewSet for viewing revisions accross multiple schematisations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.schematisation_revisions_list_with_http_info(async_req=True)
+        >>> result = thread.get()
+
+        :param archived: archived
+        :type archived: bool
+        :param cloned_from__id:
+        :type cloned_from__id: int
+        :param cloned_from__schematisation__id:
+        :type cloned_from__schematisation__id: int
+        :param commit_date:
+        :type commit_date: datetime
+        :param commit_date__date:
+        :type commit_date__date: date
+        :param commit_date__date__gt:
+        :type commit_date__date__gt: date
+        :param commit_date__date__gte:
+        :type commit_date__date__gte: date
+        :param commit_date__date__lt:
+        :type commit_date__date__lt: date
+        :param commit_date__date__lte:
+        :type commit_date__date__lte: date
+        :param commit_date__day:
+        :type commit_date__day: float
+        :param commit_date__day__lt:
+        :type commit_date__day__lt: float
+        :param commit_date__gt:
+        :type commit_date__gt: datetime
+        :param commit_date__gte:
+        :type commit_date__gte: datetime
+        :param commit_date__lt:
+        :type commit_date__lt: datetime
+        :param commit_date__lte:
+        :type commit_date__lte: datetime
+        :param commit_date__month:
+        :type commit_date__month: float
+        :param commit_date__month__lte:
+        :type commit_date__month__lte: float
+        :param commit_date__week:
+        :type commit_date__week: float
+        :param commit_date__week_day:
+        :type commit_date__week_day: float
+        :param commit_date__year:
+        :type commit_date__year: float
+        :param commit_date__year__gt:
+        :type commit_date__year__gt: float
+        :param commit_date__year__gte:
+        :type commit_date__year__gte: float
+        :param commit_date__year__lt:
+        :type commit_date__year__lt: float
+        :param commit_date__year__lte:
+        :type commit_date__year__lte: float
+        :param commit_message:
+        :type commit_message: str
+        :param commit_message__contains:
+        :type commit_message__contains: str
+        :param commit_message__endswith:
+        :type commit_message__endswith: str
+        :param commit_message__icontains:
+        :type commit_message__icontains: str
+        :param commit_message__iexact:
+        :type commit_message__iexact: str
+        :param commit_message__in: Multiple values may be separated by commas.
+        :type commit_message__in: list[str]
+        :param commit_message__istartswith:
+        :type commit_message__istartswith: str
+        :param commit_message__regex:
+        :type commit_message__regex: str
+        :param commit_message__startswith:
+        :type commit_message__startswith: str
+        :param commit_user__username:
+        :type commit_user__username: str
+        :param commit_user__username__contains:
+        :type commit_user__username__contains: str
+        :param commit_user__username__endswith:
+        :type commit_user__username__endswith: str
+        :param commit_user__username__icontains:
+        :type commit_user__username__icontains: str
+        :param commit_user__username__iexact:
+        :type commit_user__username__iexact: str
+        :param commit_user__username__in: Multiple values may be separated by commas.
+        :type commit_user__username__in: list[str]
+        :param commit_user__username__istartswith:
+        :type commit_user__username__istartswith: str
+        :param commit_user__username__regex:
+        :type commit_user__username__regex: str
+        :param commit_user__username__startswith:
+        :type commit_user__username__startswith: str
+        :param committed: committed
+        :type committed: bool
+        :param has_threedimodel: has_threedimodel
+        :type has_threedimodel: bool
+        :param is_valid: is_valid
+        :type is_valid: bool
+        :param limit: Number of results to return per page.
+        :type limit: int
+        :param number:
+        :type number: int
+        :param offset: The initial index from which to return the results.
+        :type offset: int
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param schematisation__id:
+        :type schematisation__id: int
+        :param schematisation__owner__name:
+        :type schematisation__owner__name: str
+        :param schematisation__owner__name__contains:
+        :type schematisation__owner__name__contains: str
+        :param schematisation__owner__name__endswith:
+        :type schematisation__owner__name__endswith: str
+        :param schematisation__owner__name__icontains:
+        :type schematisation__owner__name__icontains: str
+        :param schematisation__owner__name__iexact:
+        :type schematisation__owner__name__iexact: str
+        :param schematisation__owner__name__in: Multiple values may be separated by commas.
+        :type schematisation__owner__name__in: list[str]
+        :param schematisation__owner__name__istartswith:
+        :type schematisation__owner__name__istartswith: str
+        :param schematisation__owner__name__regex:
+        :type schematisation__owner__name__regex: str
+        :param schematisation__owner__name__startswith:
+        :type schematisation__owner__name__startswith: str
+        :param schematisation__owner__unique_id:
+        :type schematisation__owner__unique_id: str
+        :param schematisation__owner__unique_id__contains:
+        :type schematisation__owner__unique_id__contains: str
+        :param schematisation__owner__unique_id__endswith:
+        :type schematisation__owner__unique_id__endswith: str
+        :param schematisation__owner__unique_id__icontains:
+        :type schematisation__owner__unique_id__icontains: str
+        :param schematisation__owner__unique_id__iexact:
+        :type schematisation__owner__unique_id__iexact: str
+        :param schematisation__owner__unique_id__in: Multiple values may be separated by commas.
+        :type schematisation__owner__unique_id__in: list[str]
+        :param schematisation__owner__unique_id__istartswith:
+        :type schematisation__owner__unique_id__istartswith: str
+        :param schematisation__owner__unique_id__regex:
+        :type schematisation__owner__unique_id__regex: str
+        :param schematisation__owner__unique_id__startswith:
+        :type schematisation__owner__unique_id__startswith: str
+        :param schematisation__slug:
+        :type schematisation__slug: str
+        :param schematisation__slug__contains:
+        :type schematisation__slug__contains: str
+        :param schematisation__slug__endswith:
+        :type schematisation__slug__endswith: str
+        :param schematisation__slug__icontains:
+        :type schematisation__slug__icontains: str
+        :param schematisation__slug__iexact:
+        :type schematisation__slug__iexact: str
+        :param schematisation__slug__in: Multiple values may be separated by commas.
+        :type schematisation__slug__in: list[str]
+        :param schematisation__slug__istartswith:
+        :type schematisation__slug__istartswith: str
+        :param schematisation__slug__regex:
+        :type schematisation__slug__regex: str
+        :param schematisation__slug__startswith:
+        :type schematisation__slug__startswith: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(PaginatedSchematisationRevisionList, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'archived',
+            'cloned_from__id',
+            'cloned_from__schematisation__id',
+            'commit_date',
+            'commit_date__date',
+            'commit_date__date__gt',
+            'commit_date__date__gte',
+            'commit_date__date__lt',
+            'commit_date__date__lte',
+            'commit_date__day',
+            'commit_date__day__lt',
+            'commit_date__gt',
+            'commit_date__gte',
+            'commit_date__lt',
+            'commit_date__lte',
+            'commit_date__month',
+            'commit_date__month__lte',
+            'commit_date__week',
+            'commit_date__week_day',
+            'commit_date__year',
+            'commit_date__year__gt',
+            'commit_date__year__gte',
+            'commit_date__year__lt',
+            'commit_date__year__lte',
+            'commit_message',
+            'commit_message__contains',
+            'commit_message__endswith',
+            'commit_message__icontains',
+            'commit_message__iexact',
+            'commit_message__in',
+            'commit_message__istartswith',
+            'commit_message__regex',
+            'commit_message__startswith',
+            'commit_user__username',
+            'commit_user__username__contains',
+            'commit_user__username__endswith',
+            'commit_user__username__icontains',
+            'commit_user__username__iexact',
+            'commit_user__username__in',
+            'commit_user__username__istartswith',
+            'commit_user__username__regex',
+            'commit_user__username__startswith',
+            'committed',
+            'has_threedimodel',
+            'is_valid',
+            'limit',
+            'number',
+            'offset',
+            'rana_project_id',
+            'rana_project_id__isnull',
+            'rana_tenant_id',
+            'schematisation__id',
+            'schematisation__owner__name',
+            'schematisation__owner__name__contains',
+            'schematisation__owner__name__endswith',
+            'schematisation__owner__name__icontains',
+            'schematisation__owner__name__iexact',
+            'schematisation__owner__name__in',
+            'schematisation__owner__name__istartswith',
+            'schematisation__owner__name__regex',
+            'schematisation__owner__name__startswith',
+            'schematisation__owner__unique_id',
+            'schematisation__owner__unique_id__contains',
+            'schematisation__owner__unique_id__endswith',
+            'schematisation__owner__unique_id__icontains',
+            'schematisation__owner__unique_id__iexact',
+            'schematisation__owner__unique_id__in',
+            'schematisation__owner__unique_id__istartswith',
+            'schematisation__owner__unique_id__regex',
+            'schematisation__owner__unique_id__startswith',
+            'schematisation__slug',
+            'schematisation__slug__contains',
+            'schematisation__slug__endswith',
+            'schematisation__slug__icontains',
+            'schematisation__slug__iexact',
+            'schematisation__slug__in',
+            'schematisation__slug__istartswith',
+            'schematisation__slug__regex',
+            'schematisation__slug__startswith'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method schematisation_revisions_list" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+
+        collection_formats = {}
+
+        path_params = {}
+
+        query_params = []
+        if 'archived' in local_var_params and local_var_params['archived'] is not None:  # noqa: E501
+            query_params.append(('archived', local_var_params['archived']))  # noqa: E501
+        if 'cloned_from__id' in local_var_params and local_var_params['cloned_from__id'] is not None:  # noqa: E501
+            query_params.append(('cloned_from__id', local_var_params['cloned_from__id']))  # noqa: E501
+        if 'cloned_from__schematisation__id' in local_var_params and local_var_params['cloned_from__schematisation__id'] is not None:  # noqa: E501
+            query_params.append(('cloned_from__schematisation__id', local_var_params['cloned_from__schematisation__id']))  # noqa: E501
+        if 'commit_date' in local_var_params and local_var_params['commit_date'] is not None:  # noqa: E501
+            query_params.append(('commit_date', local_var_params['commit_date']))  # noqa: E501
+        if 'commit_date__date' in local_var_params and local_var_params['commit_date__date'] is not None:  # noqa: E501
+            query_params.append(('commit_date__date', local_var_params['commit_date__date']))  # noqa: E501
+        if 'commit_date__date__gt' in local_var_params and local_var_params['commit_date__date__gt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__date__gt', local_var_params['commit_date__date__gt']))  # noqa: E501
+        if 'commit_date__date__gte' in local_var_params and local_var_params['commit_date__date__gte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__date__gte', local_var_params['commit_date__date__gte']))  # noqa: E501
+        if 'commit_date__date__lt' in local_var_params and local_var_params['commit_date__date__lt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__date__lt', local_var_params['commit_date__date__lt']))  # noqa: E501
+        if 'commit_date__date__lte' in local_var_params and local_var_params['commit_date__date__lte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__date__lte', local_var_params['commit_date__date__lte']))  # noqa: E501
+        if 'commit_date__day' in local_var_params and local_var_params['commit_date__day'] is not None:  # noqa: E501
+            query_params.append(('commit_date__day', local_var_params['commit_date__day']))  # noqa: E501
+        if 'commit_date__day__lt' in local_var_params and local_var_params['commit_date__day__lt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__day__lt', local_var_params['commit_date__day__lt']))  # noqa: E501
+        if 'commit_date__gt' in local_var_params and local_var_params['commit_date__gt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__gt', local_var_params['commit_date__gt']))  # noqa: E501
+        if 'commit_date__gte' in local_var_params and local_var_params['commit_date__gte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__gte', local_var_params['commit_date__gte']))  # noqa: E501
+        if 'commit_date__lt' in local_var_params and local_var_params['commit_date__lt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__lt', local_var_params['commit_date__lt']))  # noqa: E501
+        if 'commit_date__lte' in local_var_params and local_var_params['commit_date__lte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__lte', local_var_params['commit_date__lte']))  # noqa: E501
+        if 'commit_date__month' in local_var_params and local_var_params['commit_date__month'] is not None:  # noqa: E501
+            query_params.append(('commit_date__month', local_var_params['commit_date__month']))  # noqa: E501
+        if 'commit_date__month__lte' in local_var_params and local_var_params['commit_date__month__lte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__month__lte', local_var_params['commit_date__month__lte']))  # noqa: E501
+        if 'commit_date__week' in local_var_params and local_var_params['commit_date__week'] is not None:  # noqa: E501
+            query_params.append(('commit_date__week', local_var_params['commit_date__week']))  # noqa: E501
+        if 'commit_date__week_day' in local_var_params and local_var_params['commit_date__week_day'] is not None:  # noqa: E501
+            query_params.append(('commit_date__week_day', local_var_params['commit_date__week_day']))  # noqa: E501
+        if 'commit_date__year' in local_var_params and local_var_params['commit_date__year'] is not None:  # noqa: E501
+            query_params.append(('commit_date__year', local_var_params['commit_date__year']))  # noqa: E501
+        if 'commit_date__year__gt' in local_var_params and local_var_params['commit_date__year__gt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__year__gt', local_var_params['commit_date__year__gt']))  # noqa: E501
+        if 'commit_date__year__gte' in local_var_params and local_var_params['commit_date__year__gte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__year__gte', local_var_params['commit_date__year__gte']))  # noqa: E501
+        if 'commit_date__year__lt' in local_var_params and local_var_params['commit_date__year__lt'] is not None:  # noqa: E501
+            query_params.append(('commit_date__year__lt', local_var_params['commit_date__year__lt']))  # noqa: E501
+        if 'commit_date__year__lte' in local_var_params and local_var_params['commit_date__year__lte'] is not None:  # noqa: E501
+            query_params.append(('commit_date__year__lte', local_var_params['commit_date__year__lte']))  # noqa: E501
+        if 'commit_message' in local_var_params and local_var_params['commit_message'] is not None:  # noqa: E501
+            query_params.append(('commit_message', local_var_params['commit_message']))  # noqa: E501
+        if 'commit_message__contains' in local_var_params and local_var_params['commit_message__contains'] is not None:  # noqa: E501
+            query_params.append(('commit_message__contains', local_var_params['commit_message__contains']))  # noqa: E501
+        if 'commit_message__endswith' in local_var_params and local_var_params['commit_message__endswith'] is not None:  # noqa: E501
+            query_params.append(('commit_message__endswith', local_var_params['commit_message__endswith']))  # noqa: E501
+        if 'commit_message__icontains' in local_var_params and local_var_params['commit_message__icontains'] is not None:  # noqa: E501
+            query_params.append(('commit_message__icontains', local_var_params['commit_message__icontains']))  # noqa: E501
+        if 'commit_message__iexact' in local_var_params and local_var_params['commit_message__iexact'] is not None:  # noqa: E501
+            query_params.append(('commit_message__iexact', local_var_params['commit_message__iexact']))  # noqa: E501
+        if 'commit_message__in' in local_var_params and local_var_params['commit_message__in'] is not None:  # noqa: E501
+            query_params.append(('commit_message__in', local_var_params['commit_message__in']))  # noqa: E501
+            collection_formats['commit_message__in'] = 'csv'  # noqa: E501
+        if 'commit_message__istartswith' in local_var_params and local_var_params['commit_message__istartswith'] is not None:  # noqa: E501
+            query_params.append(('commit_message__istartswith', local_var_params['commit_message__istartswith']))  # noqa: E501
+        if 'commit_message__regex' in local_var_params and local_var_params['commit_message__regex'] is not None:  # noqa: E501
+            query_params.append(('commit_message__regex', local_var_params['commit_message__regex']))  # noqa: E501
+        if 'commit_message__startswith' in local_var_params and local_var_params['commit_message__startswith'] is not None:  # noqa: E501
+            query_params.append(('commit_message__startswith', local_var_params['commit_message__startswith']))  # noqa: E501
+        if 'commit_user__username' in local_var_params and local_var_params['commit_user__username'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username', local_var_params['commit_user__username']))  # noqa: E501
+        if 'commit_user__username__contains' in local_var_params and local_var_params['commit_user__username__contains'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__contains', local_var_params['commit_user__username__contains']))  # noqa: E501
+        if 'commit_user__username__endswith' in local_var_params and local_var_params['commit_user__username__endswith'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__endswith', local_var_params['commit_user__username__endswith']))  # noqa: E501
+        if 'commit_user__username__icontains' in local_var_params and local_var_params['commit_user__username__icontains'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__icontains', local_var_params['commit_user__username__icontains']))  # noqa: E501
+        if 'commit_user__username__iexact' in local_var_params and local_var_params['commit_user__username__iexact'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__iexact', local_var_params['commit_user__username__iexact']))  # noqa: E501
+        if 'commit_user__username__in' in local_var_params and local_var_params['commit_user__username__in'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__in', local_var_params['commit_user__username__in']))  # noqa: E501
+            collection_formats['commit_user__username__in'] = 'csv'  # noqa: E501
+        if 'commit_user__username__istartswith' in local_var_params and local_var_params['commit_user__username__istartswith'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__istartswith', local_var_params['commit_user__username__istartswith']))  # noqa: E501
+        if 'commit_user__username__regex' in local_var_params and local_var_params['commit_user__username__regex'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__regex', local_var_params['commit_user__username__regex']))  # noqa: E501
+        if 'commit_user__username__startswith' in local_var_params and local_var_params['commit_user__username__startswith'] is not None:  # noqa: E501
+            query_params.append(('commit_user__username__startswith', local_var_params['commit_user__username__startswith']))  # noqa: E501
+        if 'committed' in local_var_params and local_var_params['committed'] is not None:  # noqa: E501
+            query_params.append(('committed', local_var_params['committed']))  # noqa: E501
+        if 'has_threedimodel' in local_var_params and local_var_params['has_threedimodel'] is not None:  # noqa: E501
+            query_params.append(('has_threedimodel', local_var_params['has_threedimodel']))  # noqa: E501
+        if 'is_valid' in local_var_params and local_var_params['is_valid'] is not None:  # noqa: E501
+            query_params.append(('is_valid', local_var_params['is_valid']))  # noqa: E501
+        if 'limit' in local_var_params and local_var_params['limit'] is not None:  # noqa: E501
+            query_params.append(('limit', local_var_params['limit']))  # noqa: E501
+        if 'number' in local_var_params and local_var_params['number'] is not None:  # noqa: E501
+            query_params.append(('number', local_var_params['number']))  # noqa: E501
+        if 'offset' in local_var_params and local_var_params['offset'] is not None:  # noqa: E501
+            query_params.append(('offset', local_var_params['offset']))  # noqa: E501
+        if 'rana_project_id' in local_var_params and local_var_params['rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id', local_var_params['rana_project_id']))  # noqa: E501
+        if 'rana_project_id__isnull' in local_var_params and local_var_params['rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id__isnull', local_var_params['rana_project_id__isnull']))  # noqa: E501
+        if 'rana_tenant_id' in local_var_params and local_var_params['rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id', local_var_params['rana_tenant_id']))  # noqa: E501
+        if 'schematisation__id' in local_var_params and local_var_params['schematisation__id'] is not None:  # noqa: E501
+            query_params.append(('schematisation__id', local_var_params['schematisation__id']))  # noqa: E501
+        if 'schematisation__owner__name' in local_var_params and local_var_params['schematisation__owner__name'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name', local_var_params['schematisation__owner__name']))  # noqa: E501
+        if 'schematisation__owner__name__contains' in local_var_params and local_var_params['schematisation__owner__name__contains'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__contains', local_var_params['schematisation__owner__name__contains']))  # noqa: E501
+        if 'schematisation__owner__name__endswith' in local_var_params and local_var_params['schematisation__owner__name__endswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__endswith', local_var_params['schematisation__owner__name__endswith']))  # noqa: E501
+        if 'schematisation__owner__name__icontains' in local_var_params and local_var_params['schematisation__owner__name__icontains'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__icontains', local_var_params['schematisation__owner__name__icontains']))  # noqa: E501
+        if 'schematisation__owner__name__iexact' in local_var_params and local_var_params['schematisation__owner__name__iexact'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__iexact', local_var_params['schematisation__owner__name__iexact']))  # noqa: E501
+        if 'schematisation__owner__name__in' in local_var_params and local_var_params['schematisation__owner__name__in'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__in', local_var_params['schematisation__owner__name__in']))  # noqa: E501
+            collection_formats['schematisation__owner__name__in'] = 'csv'  # noqa: E501
+        if 'schematisation__owner__name__istartswith' in local_var_params and local_var_params['schematisation__owner__name__istartswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__istartswith', local_var_params['schematisation__owner__name__istartswith']))  # noqa: E501
+        if 'schematisation__owner__name__regex' in local_var_params and local_var_params['schematisation__owner__name__regex'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__regex', local_var_params['schematisation__owner__name__regex']))  # noqa: E501
+        if 'schematisation__owner__name__startswith' in local_var_params and local_var_params['schematisation__owner__name__startswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__name__startswith', local_var_params['schematisation__owner__name__startswith']))  # noqa: E501
+        if 'schematisation__owner__unique_id' in local_var_params and local_var_params['schematisation__owner__unique_id'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id', local_var_params['schematisation__owner__unique_id']))  # noqa: E501
+        if 'schematisation__owner__unique_id__contains' in local_var_params and local_var_params['schematisation__owner__unique_id__contains'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__contains', local_var_params['schematisation__owner__unique_id__contains']))  # noqa: E501
+        if 'schematisation__owner__unique_id__endswith' in local_var_params and local_var_params['schematisation__owner__unique_id__endswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__endswith', local_var_params['schematisation__owner__unique_id__endswith']))  # noqa: E501
+        if 'schematisation__owner__unique_id__icontains' in local_var_params and local_var_params['schematisation__owner__unique_id__icontains'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__icontains', local_var_params['schematisation__owner__unique_id__icontains']))  # noqa: E501
+        if 'schematisation__owner__unique_id__iexact' in local_var_params and local_var_params['schematisation__owner__unique_id__iexact'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__iexact', local_var_params['schematisation__owner__unique_id__iexact']))  # noqa: E501
+        if 'schematisation__owner__unique_id__in' in local_var_params and local_var_params['schematisation__owner__unique_id__in'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__in', local_var_params['schematisation__owner__unique_id__in']))  # noqa: E501
+            collection_formats['schematisation__owner__unique_id__in'] = 'csv'  # noqa: E501
+        if 'schematisation__owner__unique_id__istartswith' in local_var_params and local_var_params['schematisation__owner__unique_id__istartswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__istartswith', local_var_params['schematisation__owner__unique_id__istartswith']))  # noqa: E501
+        if 'schematisation__owner__unique_id__regex' in local_var_params and local_var_params['schematisation__owner__unique_id__regex'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__regex', local_var_params['schematisation__owner__unique_id__regex']))  # noqa: E501
+        if 'schematisation__owner__unique_id__startswith' in local_var_params and local_var_params['schematisation__owner__unique_id__startswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__owner__unique_id__startswith', local_var_params['schematisation__owner__unique_id__startswith']))  # noqa: E501
+        if 'schematisation__slug' in local_var_params and local_var_params['schematisation__slug'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug', local_var_params['schematisation__slug']))  # noqa: E501
+        if 'schematisation__slug__contains' in local_var_params and local_var_params['schematisation__slug__contains'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__contains', local_var_params['schematisation__slug__contains']))  # noqa: E501
+        if 'schematisation__slug__endswith' in local_var_params and local_var_params['schematisation__slug__endswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__endswith', local_var_params['schematisation__slug__endswith']))  # noqa: E501
+        if 'schematisation__slug__icontains' in local_var_params and local_var_params['schematisation__slug__icontains'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__icontains', local_var_params['schematisation__slug__icontains']))  # noqa: E501
+        if 'schematisation__slug__iexact' in local_var_params and local_var_params['schematisation__slug__iexact'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__iexact', local_var_params['schematisation__slug__iexact']))  # noqa: E501
+        if 'schematisation__slug__in' in local_var_params and local_var_params['schematisation__slug__in'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__in', local_var_params['schematisation__slug__in']))  # noqa: E501
+            collection_formats['schematisation__slug__in'] = 'csv'  # noqa: E501
+        if 'schematisation__slug__istartswith' in local_var_params and local_var_params['schematisation__slug__istartswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__istartswith', local_var_params['schematisation__slug__istartswith']))  # noqa: E501
+        if 'schematisation__slug__regex' in local_var_params and local_var_params['schematisation__slug__regex'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__regex', local_var_params['schematisation__slug__regex']))  # noqa: E501
+        if 'schematisation__slug__startswith' in local_var_params and local_var_params['schematisation__slug__startswith'] is not None:  # noqa: E501
+            query_params.append(('schematisation__slug__startswith', local_var_params['schematisation__slug__startswith']))  # noqa: E501
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            200: "PaginatedSchematisationRevisionList",
+        }
+
+        return self.api_client.call_api(
+            '/v3/schematisation-revisions/', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
+    def schematisation_revisions_read(self, id, **kwargs):  # noqa: E501
+        """schematisation_revisions_read  # noqa: E501
+
+        A ViewSet for viewing revisions accross multiple schematisations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.schematisation_revisions_read(id, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this revision. (required)
+        :type id: int
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: SchematisationRevision
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.schematisation_revisions_read_with_http_info(id, **kwargs)  # noqa: E501
+
+    def schematisation_revisions_read_with_http_info(self, id, **kwargs):  # noqa: E501
+        """schematisation_revisions_read  # noqa: E501
+
+        A ViewSet for viewing revisions accross multiple schematisations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.schematisation_revisions_read_with_http_info(id, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this revision. (required)
+        :type id: int
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(SchematisationRevision, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'id'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method schematisation_revisions_read" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'id' is set
+        if self.api_client.client_side_validation and ('id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `id` when calling `schematisation_revisions_read`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'id' in local_var_params:
+            path_params['id'] = local_var_params['id']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            200: "SchematisationRevision",
+        }
+
+        return self.api_client.call_api(
+            '/v3/schematisation-revisions/{id}/', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
     def schematisations_create(self, data, **kwargs):  # noqa: E501
         """schematisations_create  # noqa: E501
 
@@ -12325,14 +13431,10 @@ class V3Api(object):
         :type owner__unique_id__startswith: str
         :param rana_project_id:
         :type rana_project_id: str
-        :param rana_project_id__in: Multiple values may be separated by commas.
-        :type rana_project_id__in: list[str]
         :param rana_project_id__isnull:
         :type rana_project_id__isnull: bool
         :param rana_tenant_id:
         :type rana_tenant_id: str
-        :param rana_tenant_id__in: Multiple values may be separated by commas.
-        :type rana_tenant_id__in: list[str]
         :param rana_tenant_id__isnull:
         :type rana_tenant_id__isnull: bool
         :param slug:
@@ -12557,14 +13659,10 @@ class V3Api(object):
         :type owner__unique_id__startswith: str
         :param rana_project_id:
         :type rana_project_id: str
-        :param rana_project_id__in: Multiple values may be separated by commas.
-        :type rana_project_id__in: list[str]
         :param rana_project_id__isnull:
         :type rana_project_id__isnull: bool
         :param rana_tenant_id:
         :type rana_tenant_id: str
-        :param rana_tenant_id__in: Multiple values may be separated by commas.
-        :type rana_tenant_id__in: list[str]
         :param rana_tenant_id__isnull:
         :type rana_tenant_id__isnull: bool
         :param slug:
@@ -12701,10 +13799,8 @@ class V3Api(object):
             'owner__unique_id__regex',
             'owner__unique_id__startswith',
             'rana_project_id',
-            'rana_project_id__in',
             'rana_project_id__isnull',
             'rana_tenant_id',
-            'rana_tenant_id__in',
             'rana_tenant_id__isnull',
             'slug',
             'slug__contains',
@@ -12923,16 +14019,10 @@ class V3Api(object):
             query_params.append(('owner__unique_id__startswith', local_var_params['owner__unique_id__startswith']))  # noqa: E501
         if 'rana_project_id' in local_var_params and local_var_params['rana_project_id'] is not None:  # noqa: E501
             query_params.append(('rana_project_id', local_var_params['rana_project_id']))  # noqa: E501
-        if 'rana_project_id__in' in local_var_params and local_var_params['rana_project_id__in'] is not None:  # noqa: E501
-            query_params.append(('rana_project_id__in', local_var_params['rana_project_id__in']))  # noqa: E501
-            collection_formats['rana_project_id__in'] = 'csv'  # noqa: E501
         if 'rana_project_id__isnull' in local_var_params and local_var_params['rana_project_id__isnull'] is not None:  # noqa: E501
             query_params.append(('rana_project_id__isnull', local_var_params['rana_project_id__isnull']))  # noqa: E501
         if 'rana_tenant_id' in local_var_params and local_var_params['rana_tenant_id'] is not None:  # noqa: E501
             query_params.append(('rana_tenant_id', local_var_params['rana_tenant_id']))  # noqa: E501
-        if 'rana_tenant_id__in' in local_var_params and local_var_params['rana_tenant_id__in'] is not None:  # noqa: E501
-            query_params.append(('rana_tenant_id__in', local_var_params['rana_tenant_id__in']))  # noqa: E501
-            collection_formats['rana_tenant_id__in'] = 'csv'  # noqa: E501
         if 'rana_tenant_id__isnull' in local_var_params and local_var_params['rana_tenant_id__isnull'] is not None:  # noqa: E501
             query_params.append(('rana_tenant_id__isnull', local_var_params['rana_tenant_id__isnull']))  # noqa: E501
         if 'slug' in local_var_params and local_var_params['slug'] is not None:  # noqa: E501
@@ -18691,6 +19781,172 @@ class V3Api(object):
             collection_formats=collection_formats,
             _request_auth=local_var_params.get('_request_auth'))
 
+    def schematisations_revisions_update(self, id, schematisation_pk, data, **kwargs):  # noqa: E501
+        """schematisations_revisions_update  # noqa: E501
+
+        Manage revisions of schematisations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.schematisations_revisions_update(id, schematisation_pk, data, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this revision. (required)
+        :type id: int
+        :param schematisation_pk: (required)
+        :type schematisation_pk: int
+        :param data: (required)
+        :type data: SchematisationRevision
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: SchematisationRevision
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.schematisations_revisions_update_with_http_info(id, schematisation_pk, data, **kwargs)  # noqa: E501
+
+    def schematisations_revisions_update_with_http_info(self, id, schematisation_pk, data, **kwargs):  # noqa: E501
+        """schematisations_revisions_update  # noqa: E501
+
+        Manage revisions of schematisations.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.schematisations_revisions_update_with_http_info(id, schematisation_pk, data, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this revision. (required)
+        :type id: int
+        :param schematisation_pk: (required)
+        :type schematisation_pk: int
+        :param data: (required)
+        :type data: SchematisationRevision
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(SchematisationRevision, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'id',
+            'schematisation_pk',
+            'data'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method schematisations_revisions_update" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'id' is set
+        if self.api_client.client_side_validation and ('id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `id` when calling `schematisations_revisions_update`")  # noqa: E501
+        # verify the required parameter 'schematisation_pk' is set
+        if self.api_client.client_side_validation and ('schematisation_pk' not in local_var_params or  # noqa: E501
+                                                        local_var_params['schematisation_pk'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `schematisation_pk` when calling `schematisations_revisions_update`")  # noqa: E501
+        # verify the required parameter 'data' is set
+        if self.api_client.client_side_validation and ('data' not in local_var_params or  # noqa: E501
+                                                        local_var_params['data'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `data` when calling `schematisations_revisions_update`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'id' in local_var_params:
+            path_params['id'] = local_var_params['id']  # noqa: E501
+        if 'schematisation_pk' in local_var_params:
+            path_params['schematisation_pk'] = local_var_params['schematisation_pk']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if 'data' in local_var_params:
+            body_params = local_var_params['data']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = local_var_params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'],
+                'PUT', body_params))  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            200: "SchematisationRevision",
+        }
+
+        return self.api_client.call_api(
+            '/v3/schematisations/{schematisation_pk}/revisions/{id}/', 'PUT',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
     def schematisations_update(self, id, data, **kwargs):  # noqa: E501
         """schematisations_update  # noqa: E501
 
@@ -19782,6 +21038,159 @@ class V3Api(object):
 
         return self.api_client.call_api(
             '/v3/simulation-templates/{id}/', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
+    def simulation_templates_update(self, id, data, **kwargs):  # noqa: E501
+        """simulation_templates_update  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulation_templates_update(id, data, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this template. (required)
+        :type id: int
+        :param data: (required)
+        :type data: Template
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: Template
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.simulation_templates_update_with_http_info(id, data, **kwargs)  # noqa: E501
+
+    def simulation_templates_update_with_http_info(self, id, data, **kwargs):  # noqa: E501
+        """simulation_templates_update  # noqa: E501
+
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulation_templates_update_with_http_info(id, data, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this template. (required)
+        :type id: int
+        :param data: (required)
+        :type data: Template
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(Template, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'id',
+            'data'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method simulation_templates_update" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'id' is set
+        if self.api_client.client_side_validation and ('id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `id` when calling `simulation_templates_update`")  # noqa: E501
+        # verify the required parameter 'data' is set
+        if self.api_client.client_side_validation and ('data' not in local_var_params or  # noqa: E501
+                                                        local_var_params['data'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `data` when calling `simulation_templates_update`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'id' in local_var_params:
+            path_params['id'] = local_var_params['id']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if 'data' in local_var_params:
+            body_params = local_var_params['data']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = local_var_params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'],
+                'PUT', body_params))  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            200: "Template",
+        }
+
+        return self.api_client.call_api(
+            '/v3/simulation-templates/{id}/', 'PUT',
             path_params,
             query_params,
             header_params,
@@ -51787,7 +53196,7 @@ class V3Api(object):
     def simulations_from_template(self, data, **kwargs):  # noqa: E501
         """simulations_from_template  # noqa: E501
 
-        Create a (new/cloned) simulation from a simulation template.  There are two options to specify the desired duration for the new simulation, either by using the ``end_datetime`` **or** the ``duration`` parameter.  {   \"template\":                  # source simulation template resource id   \"name\":                      # name for the new simulation.   \"tags\":                      # extra tags, added to existing simulation template tags.   \"organisation\":              # uuid of the organisation for which the                                  simulation is run   \"start_datetime\":            # datetime (in ISO 8601 (UTC) format) for the                                  simulation start, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"end_datetime\":              # datetime (in ISO 8601 (UTC) format) for the                                  simulation end, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"duration\":                  # in seconds, can be used instead of end_datetime   \"clone_events\":              # if true, clone events like rain/sources & sinks etc.   \"clone_initials\":            # if true, clone initial waterlevels   \"clone_settings\":            # if true, clone simulation settings, like physical settings etc.   \"threedimodel_id\":           # copy simulation template to threedimodel   \"started_from\":              # platform from which the simulation was started }  # noqa: E501
+        Create a (new/cloned) simulation from a simulation template.  There are two options to specify the desired duration for the new simulation, either by using the ``end_datetime`` **or** the ``duration`` parameter.  {   \"template\":                  # source simulation template resource id   \"name\":                      # name for the new simulation.   \"tags\":                      # extra tags, added to existing simulation template tags.   \"organisation\":              # uuid of the organisation for which the                                  simulation is run   \"start_datetime\":            # datetime (in ISO 8601 (UTC) format) for the                                  simulation start, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"end_datetime\":              # datetime (in ISO 8601 (UTC) format) for the                                  simulation end, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"duration\":                  # in seconds, can be used instead of end_datetime   \"clone_events\":              # if true, clone events like rain/sources & sinks etc.   \"clone_initials\":            # if true, clone initial waterlevels   \"clone_settings\":            # if true, clone simulation settings, like physical settings etc.   \"threedimodel_id\":           # optionally create a simulation on a different threedimodel   \"started_from\":              # platform from which the simulation was started }  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -51817,7 +53226,7 @@ class V3Api(object):
     def simulations_from_template_with_http_info(self, data, **kwargs):  # noqa: E501
         """simulations_from_template  # noqa: E501
 
-        Create a (new/cloned) simulation from a simulation template.  There are two options to specify the desired duration for the new simulation, either by using the ``end_datetime`` **or** the ``duration`` parameter.  {   \"template\":                  # source simulation template resource id   \"name\":                      # name for the new simulation.   \"tags\":                      # extra tags, added to existing simulation template tags.   \"organisation\":              # uuid of the organisation for which the                                  simulation is run   \"start_datetime\":            # datetime (in ISO 8601 (UTC) format) for the                                  simulation start, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"end_datetime\":              # datetime (in ISO 8601 (UTC) format) for the                                  simulation end, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"duration\":                  # in seconds, can be used instead of end_datetime   \"clone_events\":              # if true, clone events like rain/sources & sinks etc.   \"clone_initials\":            # if true, clone initial waterlevels   \"clone_settings\":            # if true, clone simulation settings, like physical settings etc.   \"threedimodel_id\":           # copy simulation template to threedimodel   \"started_from\":              # platform from which the simulation was started }  # noqa: E501
+        Create a (new/cloned) simulation from a simulation template.  There are two options to specify the desired duration for the new simulation, either by using the ``end_datetime`` **or** the ``duration`` parameter.  {   \"template\":                  # source simulation template resource id   \"name\":                      # name for the new simulation.   \"tags\":                      # extra tags, added to existing simulation template tags.   \"organisation\":              # uuid of the organisation for which the                                  simulation is run   \"start_datetime\":            # datetime (in ISO 8601 (UTC) format) for the                                  simulation start, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"end_datetime\":              # datetime (in ISO 8601 (UTC) format) for the                                  simulation end, e.g. \"YYYY-MM-DDThh:mm:ss\"   \"duration\":                  # in seconds, can be used instead of end_datetime   \"clone_events\":              # if true, clone events like rain/sources & sinks etc.   \"clone_initials\":            # if true, clone initial waterlevels   \"clone_settings\":            # if true, clone simulation settings, like physical settings etc.   \"threedimodel_id\":           # optionally create a simulation on a different threedimodel   \"started_from\":              # platform from which the simulation was started }  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -60376,6 +61785,14 @@ class V3Api(object):
         :type ordering: str
         :param organisation__unique_id:
         :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param started_from: * `` -  * `3Di Live` - 3Di Live * `3Di Modeller Interface` - 3Di Modeller Interface * `Rana Desktop Client` - Rana Desktop Client
         :type started_from: str
         :param tags__in: tags__in
@@ -60492,6 +61909,14 @@ class V3Api(object):
         :type ordering: str
         :param organisation__unique_id:
         :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param started_from: * `` -  * `3Di Live` - 3Di Live * `3Di Modeller Interface` - 3Di Modeller Interface * `Rana Desktop Client` - Rana Desktop Client
         :type started_from: str
         :param tags__in: tags__in
@@ -60578,6 +62003,10 @@ class V3Api(object):
             'offset',
             'ordering',
             'organisation__unique_id',
+            'rana_project_id',
+            'rana_project_id__isnull',
+            'rana_tenant_id',
+            'rana_tenant_id__isnull',
             'started_from',
             'tags__in',
             'threedimodel__id',
@@ -60679,6 +62108,14 @@ class V3Api(object):
             query_params.append(('ordering', local_var_params['ordering']))  # noqa: E501
         if 'organisation__unique_id' in local_var_params and local_var_params['organisation__unique_id'] is not None:  # noqa: E501
             query_params.append(('organisation__unique_id', local_var_params['organisation__unique_id']))  # noqa: E501
+        if 'rana_project_id' in local_var_params and local_var_params['rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id', local_var_params['rana_project_id']))  # noqa: E501
+        if 'rana_project_id__isnull' in local_var_params and local_var_params['rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id__isnull', local_var_params['rana_project_id__isnull']))  # noqa: E501
+        if 'rana_tenant_id' in local_var_params and local_var_params['rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id', local_var_params['rana_tenant_id']))  # noqa: E501
+        if 'rana_tenant_id__isnull' in local_var_params and local_var_params['rana_tenant_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id__isnull', local_var_params['rana_tenant_id__isnull']))  # noqa: E501
         if 'started_from' in local_var_params and local_var_params['started_from'] is not None:  # noqa: E501
             query_params.append(('started_from', local_var_params['started_from']))  # noqa: E501
         if 'tags__in' in local_var_params and local_var_params['tags__in'] is not None:  # noqa: E501
@@ -64850,6 +66287,432 @@ class V3Api(object):
 
         return self.api_client.call_api(
             '/v3/simulations/{simulation_pk}/results/post_processing/lizard/status/', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
+    def simulations_results_post_processing_rana_create(self, simulation_pk, data, **kwargs):  # noqa: E501
+        """simulations_results_post_processing_rana_create  # noqa: E501
+
+        A Custom ViewSet for creating, listing or deleting a RanaPostProcessing resource. It includes a custom destroy action (with detail=False) as a Simulation can have only one RanaPostProcessing object.  Three conditions are validated when creating an resource: - The simulation must have a rana_project_id. - The simulation may not already have a RanaPostProcessing resource. - The simulation result files may not have been removed already.  Payload example ``` {     \"project_path\": \"my_project/results\" } ```  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulations_results_post_processing_rana_create(simulation_pk, data, async_req=True)
+        >>> result = thread.get()
+
+        :param simulation_pk: (required)
+        :type simulation_pk: int
+        :param data: (required)
+        :type data: RanaPostProcessing
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: RanaPostProcessing
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.simulations_results_post_processing_rana_create_with_http_info(simulation_pk, data, **kwargs)  # noqa: E501
+
+    def simulations_results_post_processing_rana_create_with_http_info(self, simulation_pk, data, **kwargs):  # noqa: E501
+        """simulations_results_post_processing_rana_create  # noqa: E501
+
+        A Custom ViewSet for creating, listing or deleting a RanaPostProcessing resource. It includes a custom destroy action (with detail=False) as a Simulation can have only one RanaPostProcessing object.  Three conditions are validated when creating an resource: - The simulation must have a rana_project_id. - The simulation may not already have a RanaPostProcessing resource. - The simulation result files may not have been removed already.  Payload example ``` {     \"project_path\": \"my_project/results\" } ```  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulations_results_post_processing_rana_create_with_http_info(simulation_pk, data, async_req=True)
+        >>> result = thread.get()
+
+        :param simulation_pk: (required)
+        :type simulation_pk: int
+        :param data: (required)
+        :type data: RanaPostProcessing
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(RanaPostProcessing, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'simulation_pk',
+            'data'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method simulations_results_post_processing_rana_create" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'simulation_pk' is set
+        if self.api_client.client_side_validation and ('simulation_pk' not in local_var_params or  # noqa: E501
+                                                        local_var_params['simulation_pk'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `simulation_pk` when calling `simulations_results_post_processing_rana_create`")  # noqa: E501
+        # verify the required parameter 'data' is set
+        if self.api_client.client_side_validation and ('data' not in local_var_params or  # noqa: E501
+                                                        local_var_params['data'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `data` when calling `simulations_results_post_processing_rana_create`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'simulation_pk' in local_var_params:
+            path_params['simulation_pk'] = local_var_params['simulation_pk']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if 'data' in local_var_params:
+            body_params = local_var_params['data']
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = local_var_params.get('_content_type',
+            self.api_client.select_header_content_type(
+                ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data'],
+                'POST', body_params))  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            201: "RanaPostProcessing",
+        }
+
+        return self.api_client.call_api(
+            '/v3/simulations/{simulation_pk}/results/post_processing/rana/', 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
+    def simulations_results_post_processing_rana_delete(self, simulation_pk, **kwargs):  # noqa: E501
+        """simulations_results_post_processing_rana_delete  # noqa: E501
+
+        A Custom ViewSet for creating, listing or deleting a RanaPostProcessing resource. It includes a custom destroy action (with detail=False) as a Simulation can have only one RanaPostProcessing object.  Three conditions are validated when creating an resource: - The simulation must have a rana_project_id. - The simulation may not already have a RanaPostProcessing resource. - The simulation result files may not have been removed already.  Payload example ``` {     \"project_path\": \"my_project/results\" } ```  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulations_results_post_processing_rana_delete(simulation_pk, async_req=True)
+        >>> result = thread.get()
+
+        :param simulation_pk: (required)
+        :type simulation_pk: int
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: None
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.simulations_results_post_processing_rana_delete_with_http_info(simulation_pk, **kwargs)  # noqa: E501
+
+    def simulations_results_post_processing_rana_delete_with_http_info(self, simulation_pk, **kwargs):  # noqa: E501
+        """simulations_results_post_processing_rana_delete  # noqa: E501
+
+        A Custom ViewSet for creating, listing or deleting a RanaPostProcessing resource. It includes a custom destroy action (with detail=False) as a Simulation can have only one RanaPostProcessing object.  Three conditions are validated when creating an resource: - The simulation must have a rana_project_id. - The simulation may not already have a RanaPostProcessing resource. - The simulation result files may not have been removed already.  Payload example ``` {     \"project_path\": \"my_project/results\" } ```  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulations_results_post_processing_rana_delete_with_http_info(simulation_pk, async_req=True)
+        >>> result = thread.get()
+
+        :param simulation_pk: (required)
+        :type simulation_pk: int
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: None
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'simulation_pk'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method simulations_results_post_processing_rana_delete" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'simulation_pk' is set
+        if self.api_client.client_side_validation and ('simulation_pk' not in local_var_params or  # noqa: E501
+                                                        local_var_params['simulation_pk'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `simulation_pk` when calling `simulations_results_post_processing_rana_delete`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'simulation_pk' in local_var_params:
+            path_params['simulation_pk'] = local_var_params['simulation_pk']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {}
+
+        return self.api_client.call_api(
+            '/v3/simulations/{simulation_pk}/results/post_processing/rana/delete/', 'DELETE',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
+    def simulations_results_post_processing_rana_list(self, simulation_pk, **kwargs):  # noqa: E501
+        """simulations_results_post_processing_rana_list  # noqa: E501
+
+        A Custom ViewSet for creating, listing or deleting a RanaPostProcessing resource. It includes a custom destroy action (with detail=False) as a Simulation can have only one RanaPostProcessing object.  Three conditions are validated when creating an resource: - The simulation must have a rana_project_id. - The simulation may not already have a RanaPostProcessing resource. - The simulation result files may not have been removed already.  Payload example ``` {     \"project_path\": \"my_project/results\" } ```  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulations_results_post_processing_rana_list(simulation_pk, async_req=True)
+        >>> result = thread.get()
+
+        :param simulation_pk: (required)
+        :type simulation_pk: int
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: RanaPostProcessing
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.simulations_results_post_processing_rana_list_with_http_info(simulation_pk, **kwargs)  # noqa: E501
+
+    def simulations_results_post_processing_rana_list_with_http_info(self, simulation_pk, **kwargs):  # noqa: E501
+        """simulations_results_post_processing_rana_list  # noqa: E501
+
+        A Custom ViewSet for creating, listing or deleting a RanaPostProcessing resource. It includes a custom destroy action (with detail=False) as a Simulation can have only one RanaPostProcessing object.  Three conditions are validated when creating an resource: - The simulation must have a rana_project_id. - The simulation may not already have a RanaPostProcessing resource. - The simulation result files may not have been removed already.  Payload example ``` {     \"project_path\": \"my_project/results\" } ```  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.simulations_results_post_processing_rana_list_with_http_info(simulation_pk, async_req=True)
+        >>> result = thread.get()
+
+        :param simulation_pk: (required)
+        :type simulation_pk: int
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(RanaPostProcessing, status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'simulation_pk'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method simulations_results_post_processing_rana_list" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'simulation_pk' is set
+        if self.api_client.client_side_validation and ('simulation_pk' not in local_var_params or  # noqa: E501
+                                                        local_var_params['simulation_pk'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `simulation_pk` when calling `simulations_results_post_processing_rana_list`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'simulation_pk' in local_var_params:
+            path_params['simulation_pk'] = local_var_params['simulation_pk']  # noqa: E501
+
+        query_params = []
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            404: None,
+            200: "RanaPostProcessing",
+        }
+
+        return self.api_client.call_api(
+            '/v3/simulations/{simulation_pk}/results/post_processing/rana/', 'GET',
             path_params,
             query_params,
             header_params,
@@ -74277,6 +76140,16 @@ class V3Api(object):
         :type offset: int
         :param ordering: Which field to use when ordering the results.
         :type ordering: str
+        :param organisation__unique_id: organisation__unique_id
+        :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param simulation__compute_cluster__name:
         :type simulation__compute_cluster__name: str
         :param simulation__name:
@@ -74445,6 +76318,16 @@ class V3Api(object):
         :type offset: int
         :param ordering: Which field to use when ordering the results.
         :type ordering: str
+        :param organisation__unique_id: organisation__unique_id
+        :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param simulation__compute_cluster__name:
         :type simulation__compute_cluster__name: str
         :param simulation__name:
@@ -74567,6 +76450,11 @@ class V3Api(object):
             'name__startswith',
             'offset',
             'ordering',
+            'organisation__unique_id',
+            'rana_project_id',
+            'rana_project_id__isnull',
+            'rana_tenant_id',
+            'rana_tenant_id__isnull',
             'simulation__compute_cluster__name',
             'simulation__name',
             'simulation__name__contains',
@@ -74710,6 +76598,16 @@ class V3Api(object):
             query_params.append(('offset', local_var_params['offset']))  # noqa: E501
         if 'ordering' in local_var_params and local_var_params['ordering'] is not None:  # noqa: E501
             query_params.append(('ordering', local_var_params['ordering']))  # noqa: E501
+        if 'organisation__unique_id' in local_var_params and local_var_params['organisation__unique_id'] is not None:  # noqa: E501
+            query_params.append(('organisation__unique_id', local_var_params['organisation__unique_id']))  # noqa: E501
+        if 'rana_project_id' in local_var_params and local_var_params['rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id', local_var_params['rana_project_id']))  # noqa: E501
+        if 'rana_project_id__isnull' in local_var_params and local_var_params['rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id__isnull', local_var_params['rana_project_id__isnull']))  # noqa: E501
+        if 'rana_tenant_id' in local_var_params and local_var_params['rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id', local_var_params['rana_tenant_id']))  # noqa: E501
+        if 'rana_tenant_id__isnull' in local_var_params and local_var_params['rana_tenant_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id__isnull', local_var_params['rana_tenant_id__isnull']))  # noqa: E501
         if 'simulation__compute_cluster__name' in local_var_params and local_var_params['simulation__compute_cluster__name'] is not None:  # noqa: E501
             query_params.append(('simulation__compute_cluster__name', local_var_params['simulation__compute_cluster__name']))  # noqa: E501
         if 'simulation__name' in local_var_params and local_var_params['simulation__name'] is not None:  # noqa: E501
@@ -75030,6 +76928,16 @@ class V3Api(object):
         :type name__startswith: str
         :param ordering: Which field to use when ordering the results.
         :type ordering: str
+        :param organisation__unique_id: organisation__unique_id
+        :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param simulation__compute_cluster__name:
         :type simulation__compute_cluster__name: str
         :param simulation__name:
@@ -75194,6 +77102,16 @@ class V3Api(object):
         :type name__startswith: str
         :param ordering: Which field to use when ordering the results.
         :type ordering: str
+        :param organisation__unique_id: organisation__unique_id
+        :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param simulation__compute_cluster__name:
         :type simulation__compute_cluster__name: str
         :param simulation__name:
@@ -75314,6 +77232,11 @@ class V3Api(object):
             'name__regex',
             'name__startswith',
             'ordering',
+            'organisation__unique_id',
+            'rana_project_id',
+            'rana_project_id__isnull',
+            'rana_tenant_id',
+            'rana_tenant_id__isnull',
             'simulation__compute_cluster__name',
             'simulation__name',
             'simulation__name__contains',
@@ -75453,6 +77376,16 @@ class V3Api(object):
             query_params.append(('name__startswith', local_var_params['name__startswith']))  # noqa: E501
         if 'ordering' in local_var_params and local_var_params['ordering'] is not None:  # noqa: E501
             query_params.append(('ordering', local_var_params['ordering']))  # noqa: E501
+        if 'organisation__unique_id' in local_var_params and local_var_params['organisation__unique_id'] is not None:  # noqa: E501
+            query_params.append(('organisation__unique_id', local_var_params['organisation__unique_id']))  # noqa: E501
+        if 'rana_project_id' in local_var_params and local_var_params['rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id', local_var_params['rana_project_id']))  # noqa: E501
+        if 'rana_project_id__isnull' in local_var_params and local_var_params['rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id__isnull', local_var_params['rana_project_id__isnull']))  # noqa: E501
+        if 'rana_tenant_id' in local_var_params and local_var_params['rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id', local_var_params['rana_tenant_id']))  # noqa: E501
+        if 'rana_tenant_id__isnull' in local_var_params and local_var_params['rana_tenant_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id__isnull', local_var_params['rana_tenant_id__isnull']))  # noqa: E501
         if 'simulation__compute_cluster__name' in local_var_params and local_var_params['simulation__compute_cluster__name'] is not None:  # noqa: E501
             query_params.append(('simulation__compute_cluster__name', local_var_params['simulation__compute_cluster__name']))  # noqa: E501
         if 'simulation__name' in local_var_params and local_var_params['simulation__name'] is not None:  # noqa: E501
@@ -81906,6 +83839,14 @@ class V3Api(object):
         :type revision__schematisation__name__startswith: str
         :param revision__schematisation__owner__unique_id:
         :type revision__schematisation__owner__unique_id: str
+        :param revision__schematisation__rana_project_id:
+        :type revision__schematisation__rana_project_id: str
+        :param revision__schematisation__rana_project_id__isnull:
+        :type revision__schematisation__rana_project_id__isnull: bool
+        :param revision__schematisation__rana_tenant_id:
+        :type revision__schematisation__rana_tenant_id: str
+        :param revision__schematisation__rana_tenant_id__isnull:
+        :type revision__schematisation__rana_tenant_id__isnull: bool
         :param revision__schematisation__tags__in: revision__schematisation__tags__in
         :type revision__schematisation__tags__in: str
         :param slug:
@@ -82172,6 +84113,14 @@ class V3Api(object):
         :type revision__schematisation__name__startswith: str
         :param revision__schematisation__owner__unique_id:
         :type revision__schematisation__owner__unique_id: str
+        :param revision__schematisation__rana_project_id:
+        :type revision__schematisation__rana_project_id: str
+        :param revision__schematisation__rana_project_id__isnull:
+        :type revision__schematisation__rana_project_id__isnull: bool
+        :param revision__schematisation__rana_tenant_id:
+        :type revision__schematisation__rana_tenant_id: str
+        :param revision__schematisation__rana_tenant_id__isnull:
+        :type revision__schematisation__rana_tenant_id__isnull: bool
         :param revision__schematisation__tags__in: revision__schematisation__tags__in
         :type revision__schematisation__tags__in: str
         :param slug:
@@ -82328,6 +84277,10 @@ class V3Api(object):
             'revision__schematisation__name__regex',
             'revision__schematisation__name__startswith',
             'revision__schematisation__owner__unique_id',
+            'revision__schematisation__rana_project_id',
+            'revision__schematisation__rana_project_id__isnull',
+            'revision__schematisation__rana_tenant_id',
+            'revision__schematisation__rana_tenant_id__isnull',
             'revision__schematisation__tags__in',
             'slug',
             'slug__contains',
@@ -82591,6 +84544,14 @@ class V3Api(object):
             query_params.append(('revision__schematisation__name__startswith', local_var_params['revision__schematisation__name__startswith']))  # noqa: E501
         if 'revision__schematisation__owner__unique_id' in local_var_params and local_var_params['revision__schematisation__owner__unique_id'] is not None:  # noqa: E501
             query_params.append(('revision__schematisation__owner__unique_id', local_var_params['revision__schematisation__owner__unique_id']))  # noqa: E501
+        if 'revision__schematisation__rana_project_id' in local_var_params and local_var_params['revision__schematisation__rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_project_id', local_var_params['revision__schematisation__rana_project_id']))  # noqa: E501
+        if 'revision__schematisation__rana_project_id__isnull' in local_var_params and local_var_params['revision__schematisation__rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_project_id__isnull', local_var_params['revision__schematisation__rana_project_id__isnull']))  # noqa: E501
+        if 'revision__schematisation__rana_tenant_id' in local_var_params and local_var_params['revision__schematisation__rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_tenant_id', local_var_params['revision__schematisation__rana_tenant_id']))  # noqa: E501
+        if 'revision__schematisation__rana_tenant_id__isnull' in local_var_params and local_var_params['revision__schematisation__rana_tenant_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_tenant_id__isnull', local_var_params['revision__schematisation__rana_tenant_id__isnull']))  # noqa: E501
         if 'revision__schematisation__tags__in' in local_var_params and local_var_params['revision__schematisation__tags__in'] is not None:  # noqa: E501
             query_params.append(('revision__schematisation__tags__in', local_var_params['revision__schematisation__tags__in']))  # noqa: E501
         if 'slug' in local_var_params and local_var_params['slug'] is not None:  # noqa: E501
@@ -86065,6 +88026,1000 @@ class V3Api(object):
             collection_formats=collection_formats,
             _request_auth=local_var_params.get('_request_auth'))
 
+    def threedimodels_simulation_templates(self, id, **kwargs):  # noqa: E501
+        """threedimodels_simulation_templates  # noqa: E501
+
+        A simple ViewSet for viewing threedimodels  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.threedimodels_simulation_templates(id, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this threedi model. (required)
+        :type id: int
+        :param created__date:
+        :type created__date: date
+        :param created__date__gt:
+        :type created__date__gt: date
+        :param created__date__gte:
+        :type created__date__gte: date
+        :param created__date__lt:
+        :type created__date__lt: date
+        :param created__date__lte:
+        :type created__date__lte: date
+        :param created__day:
+        :type created__day: float
+        :param created__day__lt:
+        :type created__day__lt: float
+        :param created__hour:
+        :type created__hour: float
+        :param created__isnull:
+        :type created__isnull: bool
+        :param created__minute:
+        :type created__minute: float
+        :param created__month:
+        :type created__month: float
+        :param created__month__lte:
+        :type created__month__lte: float
+        :param created__quarter:
+        :type created__quarter: float
+        :param created__range: Multiple values may be separated by commas.
+        :type created__range: list[datetime]
+        :param created__second:
+        :type created__second: float
+        :param created__time:
+        :type created__time: str
+        :param created__week:
+        :type created__week: float
+        :param created__week_day:
+        :type created__week_day: float
+        :param created__year:
+        :type created__year: float
+        :param created__year__gt:
+        :type created__year__gt: float
+        :param created__year__gte:
+        :type created__year__gte: float
+        :param created__year__lt:
+        :type created__year__lt: float
+        :param created__year__lte:
+        :type created__year__lte: float
+        :param disabled:
+        :type disabled: bool
+        :param epsg:
+        :type epsg: int
+        :param id2:
+        :type id2: int
+        :param inp_success:
+        :type inp_success: bool
+        :param inpy_version__active:
+        :type inpy_version__active: bool
+        :param inpy_version__slug:
+        :type inpy_version__slug: str
+        :param inpy_version__slug__contains:
+        :type inpy_version__slug__contains: str
+        :param inpy_version__slug__endswith:
+        :type inpy_version__slug__endswith: str
+        :param inpy_version__slug__icontains:
+        :type inpy_version__slug__icontains: str
+        :param inpy_version__slug__iexact:
+        :type inpy_version__slug__iexact: str
+        :param inpy_version__slug__in: Multiple values may be separated by commas.
+        :type inpy_version__slug__in: list[str]
+        :param inpy_version__slug__istartswith:
+        :type inpy_version__slug__istartswith: str
+        :param inpy_version__slug__regex:
+        :type inpy_version__slug__regex: str
+        :param inpy_version__slug__startswith:
+        :type inpy_version__slug__startswith: str
+        :param inpy_version__threedi_version:
+        :type inpy_version__threedi_version: str
+        :param inpy_version__threedi_version__contains:
+        :type inpy_version__threedi_version__contains: str
+        :param inpy_version__threedi_version__endswith:
+        :type inpy_version__threedi_version__endswith: str
+        :param inpy_version__threedi_version__icontains:
+        :type inpy_version__threedi_version__icontains: str
+        :param inpy_version__threedi_version__iexact:
+        :type inpy_version__threedi_version__iexact: str
+        :param inpy_version__threedi_version__in: Multiple values may be separated by commas.
+        :type inpy_version__threedi_version__in: list[str]
+        :param inpy_version__threedi_version__istartswith:
+        :type inpy_version__threedi_version__istartswith: str
+        :param inpy_version__threedi_version__regex:
+        :type inpy_version__threedi_version__regex: str
+        :param inpy_version__threedi_version__startswith:
+        :type inpy_version__threedi_version__startswith: str
+        :param inpy_version__threedicore_version:
+        :type inpy_version__threedicore_version: str
+        :param inpy_version__threedicore_version__contains:
+        :type inpy_version__threedicore_version__contains: str
+        :param inpy_version__threedicore_version__endswith:
+        :type inpy_version__threedicore_version__endswith: str
+        :param inpy_version__threedicore_version__icontains:
+        :type inpy_version__threedicore_version__icontains: str
+        :param inpy_version__threedicore_version__iexact:
+        :type inpy_version__threedicore_version__iexact: str
+        :param inpy_version__threedicore_version__in: Multiple values may be separated by commas.
+        :type inpy_version__threedicore_version__in: list[str]
+        :param inpy_version__threedicore_version__istartswith:
+        :type inpy_version__threedicore_version__istartswith: str
+        :param inpy_version__threedicore_version__regex:
+        :type inpy_version__threedicore_version__regex: str
+        :param inpy_version__threedicore_version__startswith:
+        :type inpy_version__threedicore_version__startswith: str
+        :param is_generating: is_generating
+        :type is_generating: bool
+        :param is_valid:
+        :type is_valid: bool
+        :param name:
+        :type name: str
+        :param name__contains:
+        :type name__contains: str
+        :param name__endswith:
+        :type name__endswith: str
+        :param name__icontains:
+        :type name__icontains: str
+        :param name__iexact:
+        :type name__iexact: str
+        :param name__in: Multiple values may be separated by commas.
+        :type name__in: list[str]
+        :param name__istartswith:
+        :type name__istartswith: str
+        :param name__regex:
+        :type name__regex: str
+        :param name__startswith:
+        :type name__startswith: str
+        :param ordering: Which field to use when ordering the results.
+        :type ordering: str
+        :param revision__commit_user__username:
+        :type revision__commit_user__username: str
+        :param revision__commit_user__username__istartswith:
+        :type revision__commit_user__username__istartswith: str
+        :param revision__hash:
+        :type revision__hash: str
+        :param revision__hash__contains:
+        :type revision__hash__contains: str
+        :param revision__hash__endswith:
+        :type revision__hash__endswith: str
+        :param revision__hash__icontains:
+        :type revision__hash__icontains: str
+        :param revision__hash__iexact:
+        :type revision__hash__iexact: str
+        :param revision__hash__in: Multiple values may be separated by commas.
+        :type revision__hash__in: list[str]
+        :param revision__hash__istartswith:
+        :type revision__hash__istartswith: str
+        :param revision__hash__regex:
+        :type revision__hash__regex: str
+        :param revision__hash__startswith:
+        :type revision__hash__startswith: str
+        :param revision__id:
+        :type revision__id: int
+        :param revision__is_pinned:
+        :type revision__is_pinned: bool
+        :param revision__number:
+        :type revision__number: int
+        :param revision__number__gt:
+        :type revision__number__gt: int
+        :param revision__number__gte:
+        :type revision__number__gte: int
+        :param revision__number__isnull:
+        :type revision__number__isnull: bool
+        :param revision__number__lt:
+        :type revision__number__lt: int
+        :param revision__number__lte:
+        :type revision__number__lte: int
+        :param revision__repository__organisation__unique_id:
+        :type revision__repository__organisation__unique_id: str
+        :param revision__repository__organisation__unique_id__contains:
+        :type revision__repository__organisation__unique_id__contains: str
+        :param revision__repository__organisation__unique_id__endswith:
+        :type revision__repository__organisation__unique_id__endswith: str
+        :param revision__repository__organisation__unique_id__icontains:
+        :type revision__repository__organisation__unique_id__icontains: str
+        :param revision__repository__organisation__unique_id__iexact:
+        :type revision__repository__organisation__unique_id__iexact: str
+        :param revision__repository__organisation__unique_id__in: Multiple values may be separated by commas.
+        :type revision__repository__organisation__unique_id__in: list[str]
+        :param revision__repository__organisation__unique_id__istartswith:
+        :type revision__repository__organisation__unique_id__istartswith: str
+        :param revision__repository__organisation__unique_id__regex:
+        :type revision__repository__organisation__unique_id__regex: str
+        :param revision__repository__organisation__unique_id__startswith:
+        :type revision__repository__organisation__unique_id__startswith: str
+        :param revision__schematisation__id:
+        :type revision__schematisation__id: int
+        :param revision__schematisation__isnull:
+        :type revision__schematisation__isnull: bool
+        :param revision__schematisation__name:
+        :type revision__schematisation__name: str
+        :param revision__schematisation__name__contains:
+        :type revision__schematisation__name__contains: str
+        :param revision__schematisation__name__endswith:
+        :type revision__schematisation__name__endswith: str
+        :param revision__schematisation__name__icontains:
+        :type revision__schematisation__name__icontains: str
+        :param revision__schematisation__name__iexact:
+        :type revision__schematisation__name__iexact: str
+        :param revision__schematisation__name__in: Multiple values may be separated by commas.
+        :type revision__schematisation__name__in: list[str]
+        :param revision__schematisation__name__istartswith:
+        :type revision__schematisation__name__istartswith: str
+        :param revision__schematisation__name__regex:
+        :type revision__schematisation__name__regex: str
+        :param revision__schematisation__name__startswith:
+        :type revision__schematisation__name__startswith: str
+        :param revision__schematisation__owner__unique_id:
+        :type revision__schematisation__owner__unique_id: str
+        :param revision__schematisation__rana_project_id:
+        :type revision__schematisation__rana_project_id: str
+        :param revision__schematisation__rana_project_id__isnull:
+        :type revision__schematisation__rana_project_id__isnull: bool
+        :param revision__schematisation__rana_tenant_id:
+        :type revision__schematisation__rana_tenant_id: str
+        :param revision__schematisation__rana_tenant_id__isnull:
+        :type revision__schematisation__rana_tenant_id__isnull: bool
+        :param revision__schematisation__tags__in: revision__schematisation__tags__in
+        :type revision__schematisation__tags__in: str
+        :param slug:
+        :type slug: str
+        :param slug__contains:
+        :type slug__contains: str
+        :param slug__endswith:
+        :type slug__endswith: str
+        :param slug__icontains:
+        :type slug__icontains: str
+        :param slug__iexact:
+        :type slug__iexact: str
+        :param slug__in: Multiple values may be separated by commas.
+        :type slug__in: list[str]
+        :param slug__istartswith:
+        :type slug__istartswith: str
+        :param slug__regex:
+        :type slug__regex: str
+        :param slug__startswith:
+        :type slug__startswith: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: list[Template]
+        """
+        kwargs['_return_http_data_only'] = True
+        return self.threedimodels_simulation_templates_with_http_info(id, **kwargs)  # noqa: E501
+
+    def threedimodels_simulation_templates_with_http_info(self, id, **kwargs):  # noqa: E501
+        """threedimodels_simulation_templates  # noqa: E501
+
+        A simple ViewSet for viewing threedimodels  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.threedimodels_simulation_templates_with_http_info(id, async_req=True)
+        >>> result = thread.get()
+
+        :param id: A unique integer value identifying this threedi model. (required)
+        :type id: int
+        :param created__date:
+        :type created__date: date
+        :param created__date__gt:
+        :type created__date__gt: date
+        :param created__date__gte:
+        :type created__date__gte: date
+        :param created__date__lt:
+        :type created__date__lt: date
+        :param created__date__lte:
+        :type created__date__lte: date
+        :param created__day:
+        :type created__day: float
+        :param created__day__lt:
+        :type created__day__lt: float
+        :param created__hour:
+        :type created__hour: float
+        :param created__isnull:
+        :type created__isnull: bool
+        :param created__minute:
+        :type created__minute: float
+        :param created__month:
+        :type created__month: float
+        :param created__month__lte:
+        :type created__month__lte: float
+        :param created__quarter:
+        :type created__quarter: float
+        :param created__range: Multiple values may be separated by commas.
+        :type created__range: list[datetime]
+        :param created__second:
+        :type created__second: float
+        :param created__time:
+        :type created__time: str
+        :param created__week:
+        :type created__week: float
+        :param created__week_day:
+        :type created__week_day: float
+        :param created__year:
+        :type created__year: float
+        :param created__year__gt:
+        :type created__year__gt: float
+        :param created__year__gte:
+        :type created__year__gte: float
+        :param created__year__lt:
+        :type created__year__lt: float
+        :param created__year__lte:
+        :type created__year__lte: float
+        :param disabled:
+        :type disabled: bool
+        :param epsg:
+        :type epsg: int
+        :param id2:
+        :type id2: int
+        :param inp_success:
+        :type inp_success: bool
+        :param inpy_version__active:
+        :type inpy_version__active: bool
+        :param inpy_version__slug:
+        :type inpy_version__slug: str
+        :param inpy_version__slug__contains:
+        :type inpy_version__slug__contains: str
+        :param inpy_version__slug__endswith:
+        :type inpy_version__slug__endswith: str
+        :param inpy_version__slug__icontains:
+        :type inpy_version__slug__icontains: str
+        :param inpy_version__slug__iexact:
+        :type inpy_version__slug__iexact: str
+        :param inpy_version__slug__in: Multiple values may be separated by commas.
+        :type inpy_version__slug__in: list[str]
+        :param inpy_version__slug__istartswith:
+        :type inpy_version__slug__istartswith: str
+        :param inpy_version__slug__regex:
+        :type inpy_version__slug__regex: str
+        :param inpy_version__slug__startswith:
+        :type inpy_version__slug__startswith: str
+        :param inpy_version__threedi_version:
+        :type inpy_version__threedi_version: str
+        :param inpy_version__threedi_version__contains:
+        :type inpy_version__threedi_version__contains: str
+        :param inpy_version__threedi_version__endswith:
+        :type inpy_version__threedi_version__endswith: str
+        :param inpy_version__threedi_version__icontains:
+        :type inpy_version__threedi_version__icontains: str
+        :param inpy_version__threedi_version__iexact:
+        :type inpy_version__threedi_version__iexact: str
+        :param inpy_version__threedi_version__in: Multiple values may be separated by commas.
+        :type inpy_version__threedi_version__in: list[str]
+        :param inpy_version__threedi_version__istartswith:
+        :type inpy_version__threedi_version__istartswith: str
+        :param inpy_version__threedi_version__regex:
+        :type inpy_version__threedi_version__regex: str
+        :param inpy_version__threedi_version__startswith:
+        :type inpy_version__threedi_version__startswith: str
+        :param inpy_version__threedicore_version:
+        :type inpy_version__threedicore_version: str
+        :param inpy_version__threedicore_version__contains:
+        :type inpy_version__threedicore_version__contains: str
+        :param inpy_version__threedicore_version__endswith:
+        :type inpy_version__threedicore_version__endswith: str
+        :param inpy_version__threedicore_version__icontains:
+        :type inpy_version__threedicore_version__icontains: str
+        :param inpy_version__threedicore_version__iexact:
+        :type inpy_version__threedicore_version__iexact: str
+        :param inpy_version__threedicore_version__in: Multiple values may be separated by commas.
+        :type inpy_version__threedicore_version__in: list[str]
+        :param inpy_version__threedicore_version__istartswith:
+        :type inpy_version__threedicore_version__istartswith: str
+        :param inpy_version__threedicore_version__regex:
+        :type inpy_version__threedicore_version__regex: str
+        :param inpy_version__threedicore_version__startswith:
+        :type inpy_version__threedicore_version__startswith: str
+        :param is_generating: is_generating
+        :type is_generating: bool
+        :param is_valid:
+        :type is_valid: bool
+        :param name:
+        :type name: str
+        :param name__contains:
+        :type name__contains: str
+        :param name__endswith:
+        :type name__endswith: str
+        :param name__icontains:
+        :type name__icontains: str
+        :param name__iexact:
+        :type name__iexact: str
+        :param name__in: Multiple values may be separated by commas.
+        :type name__in: list[str]
+        :param name__istartswith:
+        :type name__istartswith: str
+        :param name__regex:
+        :type name__regex: str
+        :param name__startswith:
+        :type name__startswith: str
+        :param ordering: Which field to use when ordering the results.
+        :type ordering: str
+        :param revision__commit_user__username:
+        :type revision__commit_user__username: str
+        :param revision__commit_user__username__istartswith:
+        :type revision__commit_user__username__istartswith: str
+        :param revision__hash:
+        :type revision__hash: str
+        :param revision__hash__contains:
+        :type revision__hash__contains: str
+        :param revision__hash__endswith:
+        :type revision__hash__endswith: str
+        :param revision__hash__icontains:
+        :type revision__hash__icontains: str
+        :param revision__hash__iexact:
+        :type revision__hash__iexact: str
+        :param revision__hash__in: Multiple values may be separated by commas.
+        :type revision__hash__in: list[str]
+        :param revision__hash__istartswith:
+        :type revision__hash__istartswith: str
+        :param revision__hash__regex:
+        :type revision__hash__regex: str
+        :param revision__hash__startswith:
+        :type revision__hash__startswith: str
+        :param revision__id:
+        :type revision__id: int
+        :param revision__is_pinned:
+        :type revision__is_pinned: bool
+        :param revision__number:
+        :type revision__number: int
+        :param revision__number__gt:
+        :type revision__number__gt: int
+        :param revision__number__gte:
+        :type revision__number__gte: int
+        :param revision__number__isnull:
+        :type revision__number__isnull: bool
+        :param revision__number__lt:
+        :type revision__number__lt: int
+        :param revision__number__lte:
+        :type revision__number__lte: int
+        :param revision__repository__organisation__unique_id:
+        :type revision__repository__organisation__unique_id: str
+        :param revision__repository__organisation__unique_id__contains:
+        :type revision__repository__organisation__unique_id__contains: str
+        :param revision__repository__organisation__unique_id__endswith:
+        :type revision__repository__organisation__unique_id__endswith: str
+        :param revision__repository__organisation__unique_id__icontains:
+        :type revision__repository__organisation__unique_id__icontains: str
+        :param revision__repository__organisation__unique_id__iexact:
+        :type revision__repository__organisation__unique_id__iexact: str
+        :param revision__repository__organisation__unique_id__in: Multiple values may be separated by commas.
+        :type revision__repository__organisation__unique_id__in: list[str]
+        :param revision__repository__organisation__unique_id__istartswith:
+        :type revision__repository__organisation__unique_id__istartswith: str
+        :param revision__repository__organisation__unique_id__regex:
+        :type revision__repository__organisation__unique_id__regex: str
+        :param revision__repository__organisation__unique_id__startswith:
+        :type revision__repository__organisation__unique_id__startswith: str
+        :param revision__schematisation__id:
+        :type revision__schematisation__id: int
+        :param revision__schematisation__isnull:
+        :type revision__schematisation__isnull: bool
+        :param revision__schematisation__name:
+        :type revision__schematisation__name: str
+        :param revision__schematisation__name__contains:
+        :type revision__schematisation__name__contains: str
+        :param revision__schematisation__name__endswith:
+        :type revision__schematisation__name__endswith: str
+        :param revision__schematisation__name__icontains:
+        :type revision__schematisation__name__icontains: str
+        :param revision__schematisation__name__iexact:
+        :type revision__schematisation__name__iexact: str
+        :param revision__schematisation__name__in: Multiple values may be separated by commas.
+        :type revision__schematisation__name__in: list[str]
+        :param revision__schematisation__name__istartswith:
+        :type revision__schematisation__name__istartswith: str
+        :param revision__schematisation__name__regex:
+        :type revision__schematisation__name__regex: str
+        :param revision__schematisation__name__startswith:
+        :type revision__schematisation__name__startswith: str
+        :param revision__schematisation__owner__unique_id:
+        :type revision__schematisation__owner__unique_id: str
+        :param revision__schematisation__rana_project_id:
+        :type revision__schematisation__rana_project_id: str
+        :param revision__schematisation__rana_project_id__isnull:
+        :type revision__schematisation__rana_project_id__isnull: bool
+        :param revision__schematisation__rana_tenant_id:
+        :type revision__schematisation__rana_tenant_id: str
+        :param revision__schematisation__rana_tenant_id__isnull:
+        :type revision__schematisation__rana_tenant_id__isnull: bool
+        :param revision__schematisation__tags__in: revision__schematisation__tags__in
+        :type revision__schematisation__tags__in: str
+        :param slug:
+        :type slug: str
+        :param slug__contains:
+        :type slug__contains: str
+        :param slug__endswith:
+        :type slug__endswith: str
+        :param slug__icontains:
+        :type slug__icontains: str
+        :param slug__iexact:
+        :type slug__iexact: str
+        :param slug__in: Multiple values may be separated by commas.
+        :type slug__in: list[str]
+        :param slug__istartswith:
+        :type slug__istartswith: str
+        :param slug__regex:
+        :type slug__regex: str
+        :param slug__startswith:
+        :type slug__startswith: str
+        :param async_req: Whether to execute the request asynchronously.
+        :type async_req: bool, optional
+        :param _return_http_data_only: response data without head status code
+                                       and headers
+        :type _return_http_data_only: bool, optional
+        :param _preload_content: if False, the urllib3.HTTPResponse object will
+                                 be returned without reading/decoding response
+                                 data. Default is True.
+        :type _preload_content: bool, optional
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the authentication
+                              in the spec for a single request.
+        :type _request_auth: dict, optional
+        :type _content_type: string, optional: force content-type for the request
+        :return: Returns the result object.
+                 If the method is called asynchronously,
+                 returns the request thread.
+        :rtype: tuple(list[Template], status_code(int), headers(HTTPHeaderDict))
+        """
+
+        local_var_params = locals()
+
+        all_params = [
+            'id',
+            'created__date',
+            'created__date__gt',
+            'created__date__gte',
+            'created__date__lt',
+            'created__date__lte',
+            'created__day',
+            'created__day__lt',
+            'created__hour',
+            'created__isnull',
+            'created__minute',
+            'created__month',
+            'created__month__lte',
+            'created__quarter',
+            'created__range',
+            'created__second',
+            'created__time',
+            'created__week',
+            'created__week_day',
+            'created__year',
+            'created__year__gt',
+            'created__year__gte',
+            'created__year__lt',
+            'created__year__lte',
+            'disabled',
+            'epsg',
+            'id2',
+            'inp_success',
+            'inpy_version__active',
+            'inpy_version__slug',
+            'inpy_version__slug__contains',
+            'inpy_version__slug__endswith',
+            'inpy_version__slug__icontains',
+            'inpy_version__slug__iexact',
+            'inpy_version__slug__in',
+            'inpy_version__slug__istartswith',
+            'inpy_version__slug__regex',
+            'inpy_version__slug__startswith',
+            'inpy_version__threedi_version',
+            'inpy_version__threedi_version__contains',
+            'inpy_version__threedi_version__endswith',
+            'inpy_version__threedi_version__icontains',
+            'inpy_version__threedi_version__iexact',
+            'inpy_version__threedi_version__in',
+            'inpy_version__threedi_version__istartswith',
+            'inpy_version__threedi_version__regex',
+            'inpy_version__threedi_version__startswith',
+            'inpy_version__threedicore_version',
+            'inpy_version__threedicore_version__contains',
+            'inpy_version__threedicore_version__endswith',
+            'inpy_version__threedicore_version__icontains',
+            'inpy_version__threedicore_version__iexact',
+            'inpy_version__threedicore_version__in',
+            'inpy_version__threedicore_version__istartswith',
+            'inpy_version__threedicore_version__regex',
+            'inpy_version__threedicore_version__startswith',
+            'is_generating',
+            'is_valid',
+            'name',
+            'name__contains',
+            'name__endswith',
+            'name__icontains',
+            'name__iexact',
+            'name__in',
+            'name__istartswith',
+            'name__regex',
+            'name__startswith',
+            'ordering',
+            'revision__commit_user__username',
+            'revision__commit_user__username__istartswith',
+            'revision__hash',
+            'revision__hash__contains',
+            'revision__hash__endswith',
+            'revision__hash__icontains',
+            'revision__hash__iexact',
+            'revision__hash__in',
+            'revision__hash__istartswith',
+            'revision__hash__regex',
+            'revision__hash__startswith',
+            'revision__id',
+            'revision__is_pinned',
+            'revision__number',
+            'revision__number__gt',
+            'revision__number__gte',
+            'revision__number__isnull',
+            'revision__number__lt',
+            'revision__number__lte',
+            'revision__repository__organisation__unique_id',
+            'revision__repository__organisation__unique_id__contains',
+            'revision__repository__organisation__unique_id__endswith',
+            'revision__repository__organisation__unique_id__icontains',
+            'revision__repository__organisation__unique_id__iexact',
+            'revision__repository__organisation__unique_id__in',
+            'revision__repository__organisation__unique_id__istartswith',
+            'revision__repository__organisation__unique_id__regex',
+            'revision__repository__organisation__unique_id__startswith',
+            'revision__schematisation__id',
+            'revision__schematisation__isnull',
+            'revision__schematisation__name',
+            'revision__schematisation__name__contains',
+            'revision__schematisation__name__endswith',
+            'revision__schematisation__name__icontains',
+            'revision__schematisation__name__iexact',
+            'revision__schematisation__name__in',
+            'revision__schematisation__name__istartswith',
+            'revision__schematisation__name__regex',
+            'revision__schematisation__name__startswith',
+            'revision__schematisation__owner__unique_id',
+            'revision__schematisation__rana_project_id',
+            'revision__schematisation__rana_project_id__isnull',
+            'revision__schematisation__rana_tenant_id',
+            'revision__schematisation__rana_tenant_id__isnull',
+            'revision__schematisation__tags__in',
+            'slug',
+            'slug__contains',
+            'slug__endswith',
+            'slug__icontains',
+            'slug__iexact',
+            'slug__in',
+            'slug__istartswith',
+            'slug__regex',
+            'slug__startswith'
+        ]
+        all_params.extend(
+            [
+                'async_req',
+                '_return_http_data_only',
+                '_preload_content',
+                '_request_timeout',
+                '_request_auth',
+                '_content_type',
+                '_headers'
+            ]
+        )
+
+        for key, val in six.iteritems(local_var_params['kwargs']):
+            if key not in all_params:
+                raise ApiTypeError(
+                    "Got an unexpected keyword argument '%s'"
+                    " to method threedimodels_simulation_templates" % key
+                )
+            local_var_params[key] = val
+        del local_var_params['kwargs']
+        # verify the required parameter 'id' is set
+        if self.api_client.client_side_validation and ('id' not in local_var_params or  # noqa: E501
+                                                        local_var_params['id'] is None):  # noqa: E501
+            raise ApiValueError("Missing the required parameter `id` when calling `threedimodels_simulation_templates`")  # noqa: E501
+
+        collection_formats = {}
+
+        path_params = {}
+        if 'id' in local_var_params:
+            path_params['id'] = local_var_params['id']  # noqa: E501
+
+        query_params = []
+        if 'created__date' in local_var_params and local_var_params['created__date'] is not None:  # noqa: E501
+            query_params.append(('created__date', local_var_params['created__date']))  # noqa: E501
+        if 'created__date__gt' in local_var_params and local_var_params['created__date__gt'] is not None:  # noqa: E501
+            query_params.append(('created__date__gt', local_var_params['created__date__gt']))  # noqa: E501
+        if 'created__date__gte' in local_var_params and local_var_params['created__date__gte'] is not None:  # noqa: E501
+            query_params.append(('created__date__gte', local_var_params['created__date__gte']))  # noqa: E501
+        if 'created__date__lt' in local_var_params and local_var_params['created__date__lt'] is not None:  # noqa: E501
+            query_params.append(('created__date__lt', local_var_params['created__date__lt']))  # noqa: E501
+        if 'created__date__lte' in local_var_params and local_var_params['created__date__lte'] is not None:  # noqa: E501
+            query_params.append(('created__date__lte', local_var_params['created__date__lte']))  # noqa: E501
+        if 'created__day' in local_var_params and local_var_params['created__day'] is not None:  # noqa: E501
+            query_params.append(('created__day', local_var_params['created__day']))  # noqa: E501
+        if 'created__day__lt' in local_var_params and local_var_params['created__day__lt'] is not None:  # noqa: E501
+            query_params.append(('created__day__lt', local_var_params['created__day__lt']))  # noqa: E501
+        if 'created__hour' in local_var_params and local_var_params['created__hour'] is not None:  # noqa: E501
+            query_params.append(('created__hour', local_var_params['created__hour']))  # noqa: E501
+        if 'created__isnull' in local_var_params and local_var_params['created__isnull'] is not None:  # noqa: E501
+            query_params.append(('created__isnull', local_var_params['created__isnull']))  # noqa: E501
+        if 'created__minute' in local_var_params and local_var_params['created__minute'] is not None:  # noqa: E501
+            query_params.append(('created__minute', local_var_params['created__minute']))  # noqa: E501
+        if 'created__month' in local_var_params and local_var_params['created__month'] is not None:  # noqa: E501
+            query_params.append(('created__month', local_var_params['created__month']))  # noqa: E501
+        if 'created__month__lte' in local_var_params and local_var_params['created__month__lte'] is not None:  # noqa: E501
+            query_params.append(('created__month__lte', local_var_params['created__month__lte']))  # noqa: E501
+        if 'created__quarter' in local_var_params and local_var_params['created__quarter'] is not None:  # noqa: E501
+            query_params.append(('created__quarter', local_var_params['created__quarter']))  # noqa: E501
+        if 'created__range' in local_var_params and local_var_params['created__range'] is not None:  # noqa: E501
+            query_params.append(('created__range', local_var_params['created__range']))  # noqa: E501
+            collection_formats['created__range'] = 'csv'  # noqa: E501
+        if 'created__second' in local_var_params and local_var_params['created__second'] is not None:  # noqa: E501
+            query_params.append(('created__second', local_var_params['created__second']))  # noqa: E501
+        if 'created__time' in local_var_params and local_var_params['created__time'] is not None:  # noqa: E501
+            query_params.append(('created__time', local_var_params['created__time']))  # noqa: E501
+        if 'created__week' in local_var_params and local_var_params['created__week'] is not None:  # noqa: E501
+            query_params.append(('created__week', local_var_params['created__week']))  # noqa: E501
+        if 'created__week_day' in local_var_params and local_var_params['created__week_day'] is not None:  # noqa: E501
+            query_params.append(('created__week_day', local_var_params['created__week_day']))  # noqa: E501
+        if 'created__year' in local_var_params and local_var_params['created__year'] is not None:  # noqa: E501
+            query_params.append(('created__year', local_var_params['created__year']))  # noqa: E501
+        if 'created__year__gt' in local_var_params and local_var_params['created__year__gt'] is not None:  # noqa: E501
+            query_params.append(('created__year__gt', local_var_params['created__year__gt']))  # noqa: E501
+        if 'created__year__gte' in local_var_params and local_var_params['created__year__gte'] is not None:  # noqa: E501
+            query_params.append(('created__year__gte', local_var_params['created__year__gte']))  # noqa: E501
+        if 'created__year__lt' in local_var_params and local_var_params['created__year__lt'] is not None:  # noqa: E501
+            query_params.append(('created__year__lt', local_var_params['created__year__lt']))  # noqa: E501
+        if 'created__year__lte' in local_var_params and local_var_params['created__year__lte'] is not None:  # noqa: E501
+            query_params.append(('created__year__lte', local_var_params['created__year__lte']))  # noqa: E501
+        if 'disabled' in local_var_params and local_var_params['disabled'] is not None:  # noqa: E501
+            query_params.append(('disabled', local_var_params['disabled']))  # noqa: E501
+        if 'epsg' in local_var_params and local_var_params['epsg'] is not None:  # noqa: E501
+            query_params.append(('epsg', local_var_params['epsg']))  # noqa: E501
+        if 'id2' in local_var_params and local_var_params['id2'] is not None:  # noqa: E501
+            query_params.append(('id', local_var_params['id2']))  # noqa: E501
+        if 'inp_success' in local_var_params and local_var_params['inp_success'] is not None:  # noqa: E501
+            query_params.append(('inp_success', local_var_params['inp_success']))  # noqa: E501
+        if 'inpy_version__active' in local_var_params and local_var_params['inpy_version__active'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__active', local_var_params['inpy_version__active']))  # noqa: E501
+        if 'inpy_version__slug' in local_var_params and local_var_params['inpy_version__slug'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug', local_var_params['inpy_version__slug']))  # noqa: E501
+        if 'inpy_version__slug__contains' in local_var_params and local_var_params['inpy_version__slug__contains'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__contains', local_var_params['inpy_version__slug__contains']))  # noqa: E501
+        if 'inpy_version__slug__endswith' in local_var_params and local_var_params['inpy_version__slug__endswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__endswith', local_var_params['inpy_version__slug__endswith']))  # noqa: E501
+        if 'inpy_version__slug__icontains' in local_var_params and local_var_params['inpy_version__slug__icontains'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__icontains', local_var_params['inpy_version__slug__icontains']))  # noqa: E501
+        if 'inpy_version__slug__iexact' in local_var_params and local_var_params['inpy_version__slug__iexact'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__iexact', local_var_params['inpy_version__slug__iexact']))  # noqa: E501
+        if 'inpy_version__slug__in' in local_var_params and local_var_params['inpy_version__slug__in'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__in', local_var_params['inpy_version__slug__in']))  # noqa: E501
+            collection_formats['inpy_version__slug__in'] = 'csv'  # noqa: E501
+        if 'inpy_version__slug__istartswith' in local_var_params and local_var_params['inpy_version__slug__istartswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__istartswith', local_var_params['inpy_version__slug__istartswith']))  # noqa: E501
+        if 'inpy_version__slug__regex' in local_var_params and local_var_params['inpy_version__slug__regex'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__regex', local_var_params['inpy_version__slug__regex']))  # noqa: E501
+        if 'inpy_version__slug__startswith' in local_var_params and local_var_params['inpy_version__slug__startswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__slug__startswith', local_var_params['inpy_version__slug__startswith']))  # noqa: E501
+        if 'inpy_version__threedi_version' in local_var_params and local_var_params['inpy_version__threedi_version'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version', local_var_params['inpy_version__threedi_version']))  # noqa: E501
+        if 'inpy_version__threedi_version__contains' in local_var_params and local_var_params['inpy_version__threedi_version__contains'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__contains', local_var_params['inpy_version__threedi_version__contains']))  # noqa: E501
+        if 'inpy_version__threedi_version__endswith' in local_var_params and local_var_params['inpy_version__threedi_version__endswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__endswith', local_var_params['inpy_version__threedi_version__endswith']))  # noqa: E501
+        if 'inpy_version__threedi_version__icontains' in local_var_params and local_var_params['inpy_version__threedi_version__icontains'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__icontains', local_var_params['inpy_version__threedi_version__icontains']))  # noqa: E501
+        if 'inpy_version__threedi_version__iexact' in local_var_params and local_var_params['inpy_version__threedi_version__iexact'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__iexact', local_var_params['inpy_version__threedi_version__iexact']))  # noqa: E501
+        if 'inpy_version__threedi_version__in' in local_var_params and local_var_params['inpy_version__threedi_version__in'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__in', local_var_params['inpy_version__threedi_version__in']))  # noqa: E501
+            collection_formats['inpy_version__threedi_version__in'] = 'csv'  # noqa: E501
+        if 'inpy_version__threedi_version__istartswith' in local_var_params and local_var_params['inpy_version__threedi_version__istartswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__istartswith', local_var_params['inpy_version__threedi_version__istartswith']))  # noqa: E501
+        if 'inpy_version__threedi_version__regex' in local_var_params and local_var_params['inpy_version__threedi_version__regex'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__regex', local_var_params['inpy_version__threedi_version__regex']))  # noqa: E501
+        if 'inpy_version__threedi_version__startswith' in local_var_params and local_var_params['inpy_version__threedi_version__startswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedi_version__startswith', local_var_params['inpy_version__threedi_version__startswith']))  # noqa: E501
+        if 'inpy_version__threedicore_version' in local_var_params and local_var_params['inpy_version__threedicore_version'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version', local_var_params['inpy_version__threedicore_version']))  # noqa: E501
+        if 'inpy_version__threedicore_version__contains' in local_var_params and local_var_params['inpy_version__threedicore_version__contains'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__contains', local_var_params['inpy_version__threedicore_version__contains']))  # noqa: E501
+        if 'inpy_version__threedicore_version__endswith' in local_var_params and local_var_params['inpy_version__threedicore_version__endswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__endswith', local_var_params['inpy_version__threedicore_version__endswith']))  # noqa: E501
+        if 'inpy_version__threedicore_version__icontains' in local_var_params and local_var_params['inpy_version__threedicore_version__icontains'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__icontains', local_var_params['inpy_version__threedicore_version__icontains']))  # noqa: E501
+        if 'inpy_version__threedicore_version__iexact' in local_var_params and local_var_params['inpy_version__threedicore_version__iexact'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__iexact', local_var_params['inpy_version__threedicore_version__iexact']))  # noqa: E501
+        if 'inpy_version__threedicore_version__in' in local_var_params and local_var_params['inpy_version__threedicore_version__in'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__in', local_var_params['inpy_version__threedicore_version__in']))  # noqa: E501
+            collection_formats['inpy_version__threedicore_version__in'] = 'csv'  # noqa: E501
+        if 'inpy_version__threedicore_version__istartswith' in local_var_params and local_var_params['inpy_version__threedicore_version__istartswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__istartswith', local_var_params['inpy_version__threedicore_version__istartswith']))  # noqa: E501
+        if 'inpy_version__threedicore_version__regex' in local_var_params and local_var_params['inpy_version__threedicore_version__regex'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__regex', local_var_params['inpy_version__threedicore_version__regex']))  # noqa: E501
+        if 'inpy_version__threedicore_version__startswith' in local_var_params and local_var_params['inpy_version__threedicore_version__startswith'] is not None:  # noqa: E501
+            query_params.append(('inpy_version__threedicore_version__startswith', local_var_params['inpy_version__threedicore_version__startswith']))  # noqa: E501
+        if 'is_generating' in local_var_params and local_var_params['is_generating'] is not None:  # noqa: E501
+            query_params.append(('is_generating', local_var_params['is_generating']))  # noqa: E501
+        if 'is_valid' in local_var_params and local_var_params['is_valid'] is not None:  # noqa: E501
+            query_params.append(('is_valid', local_var_params['is_valid']))  # noqa: E501
+        if 'name' in local_var_params and local_var_params['name'] is not None:  # noqa: E501
+            query_params.append(('name', local_var_params['name']))  # noqa: E501
+        if 'name__contains' in local_var_params and local_var_params['name__contains'] is not None:  # noqa: E501
+            query_params.append(('name__contains', local_var_params['name__contains']))  # noqa: E501
+        if 'name__endswith' in local_var_params and local_var_params['name__endswith'] is not None:  # noqa: E501
+            query_params.append(('name__endswith', local_var_params['name__endswith']))  # noqa: E501
+        if 'name__icontains' in local_var_params and local_var_params['name__icontains'] is not None:  # noqa: E501
+            query_params.append(('name__icontains', local_var_params['name__icontains']))  # noqa: E501
+        if 'name__iexact' in local_var_params and local_var_params['name__iexact'] is not None:  # noqa: E501
+            query_params.append(('name__iexact', local_var_params['name__iexact']))  # noqa: E501
+        if 'name__in' in local_var_params and local_var_params['name__in'] is not None:  # noqa: E501
+            query_params.append(('name__in', local_var_params['name__in']))  # noqa: E501
+            collection_formats['name__in'] = 'csv'  # noqa: E501
+        if 'name__istartswith' in local_var_params and local_var_params['name__istartswith'] is not None:  # noqa: E501
+            query_params.append(('name__istartswith', local_var_params['name__istartswith']))  # noqa: E501
+        if 'name__regex' in local_var_params and local_var_params['name__regex'] is not None:  # noqa: E501
+            query_params.append(('name__regex', local_var_params['name__regex']))  # noqa: E501
+        if 'name__startswith' in local_var_params and local_var_params['name__startswith'] is not None:  # noqa: E501
+            query_params.append(('name__startswith', local_var_params['name__startswith']))  # noqa: E501
+        if 'ordering' in local_var_params and local_var_params['ordering'] is not None:  # noqa: E501
+            query_params.append(('ordering', local_var_params['ordering']))  # noqa: E501
+        if 'revision__commit_user__username' in local_var_params and local_var_params['revision__commit_user__username'] is not None:  # noqa: E501
+            query_params.append(('revision__commit_user__username', local_var_params['revision__commit_user__username']))  # noqa: E501
+        if 'revision__commit_user__username__istartswith' in local_var_params and local_var_params['revision__commit_user__username__istartswith'] is not None:  # noqa: E501
+            query_params.append(('revision__commit_user__username__istartswith', local_var_params['revision__commit_user__username__istartswith']))  # noqa: E501
+        if 'revision__hash' in local_var_params and local_var_params['revision__hash'] is not None:  # noqa: E501
+            query_params.append(('revision__hash', local_var_params['revision__hash']))  # noqa: E501
+        if 'revision__hash__contains' in local_var_params and local_var_params['revision__hash__contains'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__contains', local_var_params['revision__hash__contains']))  # noqa: E501
+        if 'revision__hash__endswith' in local_var_params and local_var_params['revision__hash__endswith'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__endswith', local_var_params['revision__hash__endswith']))  # noqa: E501
+        if 'revision__hash__icontains' in local_var_params and local_var_params['revision__hash__icontains'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__icontains', local_var_params['revision__hash__icontains']))  # noqa: E501
+        if 'revision__hash__iexact' in local_var_params and local_var_params['revision__hash__iexact'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__iexact', local_var_params['revision__hash__iexact']))  # noqa: E501
+        if 'revision__hash__in' in local_var_params and local_var_params['revision__hash__in'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__in', local_var_params['revision__hash__in']))  # noqa: E501
+            collection_formats['revision__hash__in'] = 'csv'  # noqa: E501
+        if 'revision__hash__istartswith' in local_var_params and local_var_params['revision__hash__istartswith'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__istartswith', local_var_params['revision__hash__istartswith']))  # noqa: E501
+        if 'revision__hash__regex' in local_var_params and local_var_params['revision__hash__regex'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__regex', local_var_params['revision__hash__regex']))  # noqa: E501
+        if 'revision__hash__startswith' in local_var_params and local_var_params['revision__hash__startswith'] is not None:  # noqa: E501
+            query_params.append(('revision__hash__startswith', local_var_params['revision__hash__startswith']))  # noqa: E501
+        if 'revision__id' in local_var_params and local_var_params['revision__id'] is not None:  # noqa: E501
+            query_params.append(('revision__id', local_var_params['revision__id']))  # noqa: E501
+        if 'revision__is_pinned' in local_var_params and local_var_params['revision__is_pinned'] is not None:  # noqa: E501
+            query_params.append(('revision__is_pinned', local_var_params['revision__is_pinned']))  # noqa: E501
+        if 'revision__number' in local_var_params and local_var_params['revision__number'] is not None:  # noqa: E501
+            query_params.append(('revision__number', local_var_params['revision__number']))  # noqa: E501
+        if 'revision__number__gt' in local_var_params and local_var_params['revision__number__gt'] is not None:  # noqa: E501
+            query_params.append(('revision__number__gt', local_var_params['revision__number__gt']))  # noqa: E501
+        if 'revision__number__gte' in local_var_params and local_var_params['revision__number__gte'] is not None:  # noqa: E501
+            query_params.append(('revision__number__gte', local_var_params['revision__number__gte']))  # noqa: E501
+        if 'revision__number__isnull' in local_var_params and local_var_params['revision__number__isnull'] is not None:  # noqa: E501
+            query_params.append(('revision__number__isnull', local_var_params['revision__number__isnull']))  # noqa: E501
+        if 'revision__number__lt' in local_var_params and local_var_params['revision__number__lt'] is not None:  # noqa: E501
+            query_params.append(('revision__number__lt', local_var_params['revision__number__lt']))  # noqa: E501
+        if 'revision__number__lte' in local_var_params and local_var_params['revision__number__lte'] is not None:  # noqa: E501
+            query_params.append(('revision__number__lte', local_var_params['revision__number__lte']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id' in local_var_params and local_var_params['revision__repository__organisation__unique_id'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id', local_var_params['revision__repository__organisation__unique_id']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__contains' in local_var_params and local_var_params['revision__repository__organisation__unique_id__contains'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__contains', local_var_params['revision__repository__organisation__unique_id__contains']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__endswith' in local_var_params and local_var_params['revision__repository__organisation__unique_id__endswith'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__endswith', local_var_params['revision__repository__organisation__unique_id__endswith']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__icontains' in local_var_params and local_var_params['revision__repository__organisation__unique_id__icontains'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__icontains', local_var_params['revision__repository__organisation__unique_id__icontains']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__iexact' in local_var_params and local_var_params['revision__repository__organisation__unique_id__iexact'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__iexact', local_var_params['revision__repository__organisation__unique_id__iexact']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__in' in local_var_params and local_var_params['revision__repository__organisation__unique_id__in'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__in', local_var_params['revision__repository__organisation__unique_id__in']))  # noqa: E501
+            collection_formats['revision__repository__organisation__unique_id__in'] = 'csv'  # noqa: E501
+        if 'revision__repository__organisation__unique_id__istartswith' in local_var_params and local_var_params['revision__repository__organisation__unique_id__istartswith'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__istartswith', local_var_params['revision__repository__organisation__unique_id__istartswith']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__regex' in local_var_params and local_var_params['revision__repository__organisation__unique_id__regex'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__regex', local_var_params['revision__repository__organisation__unique_id__regex']))  # noqa: E501
+        if 'revision__repository__organisation__unique_id__startswith' in local_var_params and local_var_params['revision__repository__organisation__unique_id__startswith'] is not None:  # noqa: E501
+            query_params.append(('revision__repository__organisation__unique_id__startswith', local_var_params['revision__repository__organisation__unique_id__startswith']))  # noqa: E501
+        if 'revision__schematisation__id' in local_var_params and local_var_params['revision__schematisation__id'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__id', local_var_params['revision__schematisation__id']))  # noqa: E501
+        if 'revision__schematisation__isnull' in local_var_params and local_var_params['revision__schematisation__isnull'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__isnull', local_var_params['revision__schematisation__isnull']))  # noqa: E501
+        if 'revision__schematisation__name' in local_var_params and local_var_params['revision__schematisation__name'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name', local_var_params['revision__schematisation__name']))  # noqa: E501
+        if 'revision__schematisation__name__contains' in local_var_params and local_var_params['revision__schematisation__name__contains'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__contains', local_var_params['revision__schematisation__name__contains']))  # noqa: E501
+        if 'revision__schematisation__name__endswith' in local_var_params and local_var_params['revision__schematisation__name__endswith'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__endswith', local_var_params['revision__schematisation__name__endswith']))  # noqa: E501
+        if 'revision__schematisation__name__icontains' in local_var_params and local_var_params['revision__schematisation__name__icontains'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__icontains', local_var_params['revision__schematisation__name__icontains']))  # noqa: E501
+        if 'revision__schematisation__name__iexact' in local_var_params and local_var_params['revision__schematisation__name__iexact'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__iexact', local_var_params['revision__schematisation__name__iexact']))  # noqa: E501
+        if 'revision__schematisation__name__in' in local_var_params and local_var_params['revision__schematisation__name__in'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__in', local_var_params['revision__schematisation__name__in']))  # noqa: E501
+            collection_formats['revision__schematisation__name__in'] = 'csv'  # noqa: E501
+        if 'revision__schematisation__name__istartswith' in local_var_params and local_var_params['revision__schematisation__name__istartswith'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__istartswith', local_var_params['revision__schematisation__name__istartswith']))  # noqa: E501
+        if 'revision__schematisation__name__regex' in local_var_params and local_var_params['revision__schematisation__name__regex'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__regex', local_var_params['revision__schematisation__name__regex']))  # noqa: E501
+        if 'revision__schematisation__name__startswith' in local_var_params and local_var_params['revision__schematisation__name__startswith'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__name__startswith', local_var_params['revision__schematisation__name__startswith']))  # noqa: E501
+        if 'revision__schematisation__owner__unique_id' in local_var_params and local_var_params['revision__schematisation__owner__unique_id'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__owner__unique_id', local_var_params['revision__schematisation__owner__unique_id']))  # noqa: E501
+        if 'revision__schematisation__rana_project_id' in local_var_params and local_var_params['revision__schematisation__rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_project_id', local_var_params['revision__schematisation__rana_project_id']))  # noqa: E501
+        if 'revision__schematisation__rana_project_id__isnull' in local_var_params and local_var_params['revision__schematisation__rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_project_id__isnull', local_var_params['revision__schematisation__rana_project_id__isnull']))  # noqa: E501
+        if 'revision__schematisation__rana_tenant_id' in local_var_params and local_var_params['revision__schematisation__rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_tenant_id', local_var_params['revision__schematisation__rana_tenant_id']))  # noqa: E501
+        if 'revision__schematisation__rana_tenant_id__isnull' in local_var_params and local_var_params['revision__schematisation__rana_tenant_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__rana_tenant_id__isnull', local_var_params['revision__schematisation__rana_tenant_id__isnull']))  # noqa: E501
+        if 'revision__schematisation__tags__in' in local_var_params and local_var_params['revision__schematisation__tags__in'] is not None:  # noqa: E501
+            query_params.append(('revision__schematisation__tags__in', local_var_params['revision__schematisation__tags__in']))  # noqa: E501
+        if 'slug' in local_var_params and local_var_params['slug'] is not None:  # noqa: E501
+            query_params.append(('slug', local_var_params['slug']))  # noqa: E501
+        if 'slug__contains' in local_var_params and local_var_params['slug__contains'] is not None:  # noqa: E501
+            query_params.append(('slug__contains', local_var_params['slug__contains']))  # noqa: E501
+        if 'slug__endswith' in local_var_params and local_var_params['slug__endswith'] is not None:  # noqa: E501
+            query_params.append(('slug__endswith', local_var_params['slug__endswith']))  # noqa: E501
+        if 'slug__icontains' in local_var_params and local_var_params['slug__icontains'] is not None:  # noqa: E501
+            query_params.append(('slug__icontains', local_var_params['slug__icontains']))  # noqa: E501
+        if 'slug__iexact' in local_var_params and local_var_params['slug__iexact'] is not None:  # noqa: E501
+            query_params.append(('slug__iexact', local_var_params['slug__iexact']))  # noqa: E501
+        if 'slug__in' in local_var_params and local_var_params['slug__in'] is not None:  # noqa: E501
+            query_params.append(('slug__in', local_var_params['slug__in']))  # noqa: E501
+            collection_formats['slug__in'] = 'csv'  # noqa: E501
+        if 'slug__istartswith' in local_var_params and local_var_params['slug__istartswith'] is not None:  # noqa: E501
+            query_params.append(('slug__istartswith', local_var_params['slug__istartswith']))  # noqa: E501
+        if 'slug__regex' in local_var_params and local_var_params['slug__regex'] is not None:  # noqa: E501
+            query_params.append(('slug__regex', local_var_params['slug__regex']))  # noqa: E501
+        if 'slug__startswith' in local_var_params and local_var_params['slug__startswith'] is not None:  # noqa: E501
+            query_params.append(('slug__startswith', local_var_params['slug__startswith']))  # noqa: E501
+
+        header_params = dict(local_var_params.get('_headers', {}))
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(
+            ['application/json'])  # noqa: E501
+
+        # Authentication setting
+        auth_settings = ['ApiKeyBasic', 'Basic', 'Bearer', 'OAuth2', 'OAuth2Bearer', 'Session']  # noqa: E501
+
+        response_types_map = {
+            200: "list[Template]",
+        }
+
+        return self.api_client.call_api(
+            '/v3/threedimodels/{id}/simulation_templates/', 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_types_map=response_types_map,
+            auth_settings=auth_settings,
+            async_req=local_var_params.get('async_req'),
+            _return_http_data_only=local_var_params.get('_return_http_data_only'),  # noqa: E501
+            _preload_content=local_var_params.get('_preload_content', True),
+            _request_timeout=local_var_params.get('_request_timeout'),
+            collection_formats=collection_formats,
+            _request_auth=local_var_params.get('_request_auth'))
+
     def threedimodels_tables_download(self, id, **kwargs):  # noqa: E501
         """threedimodels_tables_download  # noqa: E501
 
@@ -87649,6 +90604,16 @@ class V3Api(object):
         :type offset: int
         :param ordering: Which field to use when ordering the results.
         :type ordering: str
+        :param organisation__unique_id: organisation__unique_id
+        :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param simulation__active_status__name: * `created` - created * `starting` - starting * `initialized` - initialized * `queued` - queued * `ended` - ended * `postprocessing` - postprocessing * `finished` - finished * `crashed` - crashed
         :type simulation__active_status__name: str
         :param simulation__active_status__name__contains:
@@ -87855,6 +90820,16 @@ class V3Api(object):
         :type offset: int
         :param ordering: Which field to use when ordering the results.
         :type ordering: str
+        :param organisation__unique_id: organisation__unique_id
+        :type organisation__unique_id: str
+        :param rana_project_id:
+        :type rana_project_id: str
+        :param rana_project_id__isnull:
+        :type rana_project_id__isnull: bool
+        :param rana_tenant_id:
+        :type rana_tenant_id: str
+        :param rana_tenant_id__isnull:
+        :type rana_tenant_id__isnull: bool
         :param simulation__active_status__name: * `created` - created * `starting` - starting * `initialized` - initialized * `queued` - queued * `ended` - ended * `postprocessing` - postprocessing * `finished` - finished * `crashed` - crashed
         :type simulation__active_status__name: str
         :param simulation__active_status__name__contains:
@@ -88041,6 +91016,11 @@ class V3Api(object):
             'limit',
             'offset',
             'ordering',
+            'organisation__unique_id',
+            'rana_project_id',
+            'rana_project_id__isnull',
+            'rana_tenant_id',
+            'rana_tenant_id__isnull',
             'simulation__active_status__name',
             'simulation__active_status__name__contains',
             'simulation__active_status__name__endswith',
@@ -88176,6 +91156,16 @@ class V3Api(object):
             query_params.append(('offset', local_var_params['offset']))  # noqa: E501
         if 'ordering' in local_var_params and local_var_params['ordering'] is not None:  # noqa: E501
             query_params.append(('ordering', local_var_params['ordering']))  # noqa: E501
+        if 'organisation__unique_id' in local_var_params and local_var_params['organisation__unique_id'] is not None:  # noqa: E501
+            query_params.append(('organisation__unique_id', local_var_params['organisation__unique_id']))  # noqa: E501
+        if 'rana_project_id' in local_var_params and local_var_params['rana_project_id'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id', local_var_params['rana_project_id']))  # noqa: E501
+        if 'rana_project_id__isnull' in local_var_params and local_var_params['rana_project_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_project_id__isnull', local_var_params['rana_project_id__isnull']))  # noqa: E501
+        if 'rana_tenant_id' in local_var_params and local_var_params['rana_tenant_id'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id', local_var_params['rana_tenant_id']))  # noqa: E501
+        if 'rana_tenant_id__isnull' in local_var_params and local_var_params['rana_tenant_id__isnull'] is not None:  # noqa: E501
+            query_params.append(('rana_tenant_id__isnull', local_var_params['rana_tenant_id__isnull']))  # noqa: E501
         if 'simulation__active_status__name' in local_var_params and local_var_params['simulation__active_status__name'] is not None:  # noqa: E501
             query_params.append(('simulation__active_status__name', local_var_params['simulation__active_status__name']))  # noqa: E501
         if 'simulation__active_status__name__contains' in local_var_params and local_var_params['simulation__active_status__name__contains'] is not None:  # noqa: E501

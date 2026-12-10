@@ -3,7 +3,7 @@
 """
     Rana simulation API
 
-    Rana simulation API (latest stable version: v3)   Framework release: 3.5.38   Rana simulation core release: 3.7.3   deployed on:  02:10PM (UTC) on August 06, 2026  # noqa: E501
+    Rana simulation API (latest stable version: v3)   Framework release: 3.5.78   Rana simulation core release: 3.7.5   deployed on:  10:23AM (UTC) on December 10, 2026  # noqa: E501
 
     The version of the OpenAPI document: v3
     Contact: info@nelen-schuurmans.nl
@@ -525,7 +525,6 @@ class PatchedSchematisation(object):
     def rana_tenant_id(self):
         """Gets the rana_tenant_id of this PatchedSchematisation.  # noqa: E501
 
-        ID of the tenant in Rana. (only superusers can modify this field)  # noqa: E501
 
         :return: The rana_tenant_id of this PatchedSchematisation.  # noqa: E501
         :rtype: str
@@ -536,7 +535,6 @@ class PatchedSchematisation(object):
     def rana_tenant_id(self, rana_tenant_id):
         """Sets the rana_tenant_id of this PatchedSchematisation.
 
-        ID of the tenant in Rana. (only superusers can modify this field)  # noqa: E501
 
         :param rana_tenant_id: The rana_tenant_id of this PatchedSchematisation.  # noqa: E501
         :type: str
